@@ -1,8 +1,17 @@
 # Fase 2: repetir no modelo de verdade (Qwen3-1.7B)
 
-**Status: aguardando aprovação.** Esta parte baixa um modelo (Qwen3-1.7B, ~3,4 GB em bfloat16; ~7 GB de disco com
-as cópias editadas) e instala torch + transformers. Na nossa máquina, modelo local novo só entra com aprovação
-explícita. Até lá, o kit funciona com os brinquedos (`brinquedo/`), que não baixam nada.
+**Status: em andamento (aprovado pelo Nei em 15/12/2026).** Modelo `Qwen/Qwen3-1.7B`, revisão `70d244cc…`
+(a mesma do experimento original), em bfloat16. Usa o torch + transformers já instalados.
+
+## Medida base (real, 15/12/2026)
+
+```bash
+python3 qwen/rodar.py --pedidos qwen/pedidos-pt.jsonl --saida provas/qwen-original-pt.jsonl
+python3 arena/nota_texto.py --jsonl provas/qwen-original-pt.jsonl   # MÉDIA: 75.85 em 20 respostas
+```
+
+O Qwen original responde em português com negrito, ✅, divisórias `---` e "Abaixo está uma crítica detalhada".
+As respostas estão em `provas/qwen-original-pt.jsonl`.
 
 ## O plano (quando aprovado)
 

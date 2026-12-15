@@ -33,7 +33,7 @@ Leia o repositório https://github.com/inematds/programar-pesos (o README e o ex
 | `arena/nota_texto.py` | Nota 0–100 de "cara de texto de IA" em PT/EN (abertura, markdown, clichês, travessão, tamanho, fecho) | só Python |
 | `arena/REGRAS.md` · `prompt-inicial.md` · `brief-concorrente.md` | As 5 regras anti-trapaça e os textos prontos para montar a sua arena com Claude Code e Codex | — |
 | `experimento/RESULTADOS.md` | Os números do experimento real, o que quebrou e os limites | — |
-| `qwen/README.md` | Fase 2: repetir no Qwen3-1.7B em português (aguarda aprovação para baixar o modelo) | GPU ou Mac, ~7 GB |
+| `qwen/README.md` | Fase 2: repetir no Qwen3-1.7B em português (em andamento: base medida 75,85 em PT) | GPU ou Mac, ~7 GB |
 | `provas/` | Saída real dos brinquedos (texto e JSON) | — |
 
 ## Instalação técnica

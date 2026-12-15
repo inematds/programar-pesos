@@ -29,7 +29,7 @@ Lee el repositorio https://github.com/inematds/programar-pesos (el README y expe
 | `arena/nota_texto.py` | Puntúa de 0–100 cuánto parece escrito por IA un texto en PT/EN (inicio, markdown, clichés, raya, longitud, cierre) | solo Python |
 | `arena/REGRAS.md` (en portugués) · `prompt-inicial.md` (en portugués) · `brief-concorrente.md` (en portugués) | Las 5 reglas contra las trampas y los textos listos para organizar tu propia competición con Claude Code y Codex | — |
 | `experimento/RESULTADOS.md` (en portugués) | Las cifras del experimento real, qué falló y cuáles fueron los límites | — |
-| `qwen/README.md` (en portugués) | Fase 2. Repetir el experimento en portugués con Qwen3-1.7B (pendiente de aprobación para descargar el modelo) | GPU o Mac, ~7 GB |
+| `qwen/README.md` (en portugués) | Fase 2. Repetir el experimento en portugués con Qwen3-1.7B (en marcha: base medida 75,85 en PT) | GPU o Mac, ~7 GB |
 | `provas/` | Salida real de los ejemplos de juguete (texto y JSON) | — |
 
 ## Instalación técnica

@@ -33,7 +33,7 @@ Read the repository at https://github.com/inematds/programar-pesos (the README a
 | `arena/nota_texto.py` | Scores how AI-written text sounds on a 0–100 scale in PT/EN (opening, markdown, clichés, em dashes, length, closing) | Python only |
 | `arena/REGRAS.md` (in Portuguese) · `prompt-inicial.md` (in Portuguese) · `brief-concorrente.md` (in Portuguese) | The 5 anti-cheating rules and ready-to-use prompts for setting up your arena with Claude Code and Codex | — |
 | `experimento/RESULTADOS.md` (in Portuguese) | The numbers from the actual experiment, what broke, and the limitations | — |
-| `qwen/README.md` (in Portuguese) | Phase 2 repeats the experiment on Qwen3-1.7B in Portuguese (model download pending approval) | GPU or Mac, ~7 GB |
+| `qwen/README.md` (in Portuguese) | Phase 2 repeats the experiment on Qwen3-1.7B in Portuguese (under way: baseline 75.85 in PT) | GPU or Mac, ~7 GB |
 | `provas/` | Actual output from the toy examples (text and JSON) | — |
 
 ## Technical setup
