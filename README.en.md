@@ -38,7 +38,7 @@ Read the repository at https://github.com/inematds/programar-pesos (the README a
 
 ## Technical setup
 
-**Prerequisites** — Python 3.8+ and numpy. Tested on Linux with Python 3.12.3 and numpy 2.4.3 on 15/12/2026. The toy examples run without a GPU, cost nothing, and download no models.
+**Prerequisites** — Python 3.8+ and numpy. Tested on Linux with Python 3.12.3 and numpy 2.4.3 on Dec 15, 2026. The toy examples run without a GPU, cost nothing, and download no models.
 
 ```bash
 git clone https://github.com/inematds/programar-pesos && cd programar-pesos
@@ -50,7 +50,7 @@ python3 arena/nota_texto.py arquivo.txt  # one response per file. For JSONL, use
 python3 -m unittest discover -s testes   # 8 tests
 ```
 
-Actual output from `paridade_a_mao.py` (15/12/2026):
+Actual output from `paridade_a_mao.py` (Dec 15, 2026):
 
 ```text
  6 bits |     64 entradas (todas) | base 34% | contar 100% (54 pesos) | revezamento 100% (48 pesos, 3 etapas) | sem gatilho ligou 0 | maioria 100%->100%

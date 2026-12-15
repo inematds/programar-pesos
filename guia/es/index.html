@@ -335,7 +335,7 @@
     <span class="sep" aria-hidden="true">-</span>
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
-  <nav class="menu" aria-label="Secciones"><a href="#jeitos">2 rondas</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">2 rondas</a><a href="#importantes">Cuestiones</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
   <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
 </div></div>
 
@@ -364,37 +364,38 @@
 
 <main>
 
+
+
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">En una frase</p>
-<p class="frase"><strong>Vas a entender cómo una IA reprograma a otra al cambiar unos pocos números, sin volver a entrenarla, y podrás probar la idea en tu computadora.</strong> Este kit gratuito incluye cuatro cosas:</p>
+<p class="frase"><strong>Vas a entender cómo una IA reprograma a otra cambiando unos pocos números, sin entrenamiento, y podrás probar la idea en tu computadora.</strong> Este kit gratuito incluye cuatro cosas:</p>
 <ul class="tres-j">
-<li>dos ejemplos interactivos que se ejecutan en menos de un segundo y muestran cómo funciona la idea: quitar una manía y enseñar a distinguir los números pares de los impares;</li>
-<li>una herramienta que le da a cualquier texto en portugués o inglés un puntaje de 0 a 100 según cuánto parezca escrito por una IA;</li>
+<li>dos programas de prueba que se ejecutan en menos de un segundo y muestran cómo funciona la idea por dentro: quitar un mal hábito y enseñar a distinguir entre números pares e impares;</li>
+<li>una herramienta que da un puntaje de 0 a 100 según cuánto parezca escrito por una IA cualquier texto en portugués o inglés;</li>
 <li>las reglas y los textos listos para que armes tu propia arena con Claude Code y Codex;</li>
-<li>el resumen del experimento de Mark Kashef, con las cifras y lo que falló.</li>
+<li>el resumen del experimento de Mark Kashef, con los números y lo que falló.</li>
 </ul>
 <h2 style="margin-top:44px">Qué es programar en los pesos</h2>
-<p class="sub">Por dentro, todo modelo de IA es una lista enorme de números llamados <strong>pesos</strong>. Imagina que cada peso es una perilla como la que usas para regular la luz en la pared. Si la giras un poco, la luz cambia un poco. Lo que el modelo sabe y cómo responde depende de la posición de esas perillas. Programar en los pesos consiste en abrir el archivo del modelo y girar a mano unas pocas perillas, las que producen el cambio que buscas, en vez de volver a entrenarlo.</p>
+<p class="sub">Por dentro, todo modelo de IA es una lista enorme de números llamados <strong>pesos</strong>. Imagina que cada peso es la perilla de un regulador de luz. Si la giras un poco, la luz cambia un poco. Todo lo que el modelo sabe y su forma de responder dependen de la posición de esas perillas. Programar en los pesos consiste en abrir el archivo del modelo y girar a mano unas pocas perillas, justo las necesarias, para evitar entrenarlo de nuevo.</p>
 <ul class="tres-j">
 <li><b>Neurona:</b> un pequeño grupo de pesos que se activa cuando aparece un patrón, como una raya o el inicio de una lista. El modelo del experimento tiene 172.032.</li>
-<li><b>Capa:</b> un piso de un edificio de 28 pisos. La pregunta entra por la planta baja y sube piso por piso. La respuesta sale del último. Los pisos se cuentan desde el 0, así que el último es el 27.</li>
-<li><b>Atención:</b> la parte que permite que cada palabra mire las palabras anteriores. Es como releer una frase para saber a quién se refiere «él».</li>
+<li><b>Capa:</b> un piso de un edificio de 28 pisos. La pregunta entra por la planta baja, sube piso por piso y la respuesta sale del último. Los pisos se cuentan desde el 0, así que el último es el 27.</li>
+<li><b>Atención:</b> la parte que permite que cada palabra mire las anteriores, como cuando relees una frase para saber a quién se refiere «él».</li>
 </ul>
 <div class="tabela-wrap">
+<p class="arraste">Desliza la tabla hacia un lado si no cabe en la pantalla.</p>
 <table class="tabela t-ab">
 <thead><tr><th></th><th>Antes: entrenar (ajuste fino)</th><th>Ahora: programar en los pesos</th></tr></thead>
 <tbody>
-<tr><th>Cómo se hace el cambio</th><td>Muestras miles de ejemplos y un programa ajusta los pesos poco a poco por su cuenta.</td><td>Una IA examina el modelo por dentro, encuentra los pesos ligados al hábito y los modifica con un cálculo.</td></tr>
-<tr><th>¿Se puede ubicar el cambio?</th><td>No. El cambio queda repartido.</td><td>Sí. Por ejemplo, «capa 27, neurona 5.081».</td></tr>
-<tr><th>Cuánto cambia</th><td>Muchos pesos, por todo el modelo.</td><td>Del 0,0016% al 0,58% de los pesos en el experimento.</td></tr>
-<tr><th>Qué necesitas</th><td>Ejemplos, una tarjeta gráfica y horas de entrenamiento.</td><td>El modelo abierto, una IA de última generación y entre 20 y 35 ejecuciones del modelo.</td></tr>
+<tr><th>Cómo se hace el cambio</th><td>Muestras miles de ejemplos y un programa ajusta los pesos por su cuenta, poco a poco.</td><td>Una IA mira dentro del modelo, encuentra los pesos asociados al hábito y los cambia con un cálculo.</td></tr>
+<tr><th>¿Se puede ubicar el cambio?</th><td>No, el cambio queda repartido.</td><td>Sí, por ejemplo, «capa 27, neurona 5.081».</td></tr>
+<tr><th>Cuánto cambia</th><td>Muchos pesos en todo el modelo.</td><td>Entre el 0,0016% y el 0,58% de los pesos en el experimento.</td></tr>
+<tr><th>Qué hace falta</th><td>Ejemplos, una tarjeta gráfica y horas de entrenamiento.</td><td>El modelo abierto, una IA avanzada y ejecutar el modelo entre 20 y 35 veces.</td></tr>
 </tbody>
 </table>
 </div>
-<p class="analogia"><b>Para que te hagas una idea del tamaño:</b> si giraras una perilla por segundo sin parar, tardarías 54,5 años en recorrer todo el modelo (1,72 mil millones de pesos). El cambio que hizo Astra en la ronda 1 (236.210 pesos) te tomaría 2,7 días. El de Fable (26.590 pesos), 7,4 horas.</p>
+<p class="analogia"><b>Para hacerte una idea del tamaño:</b> si giraras una perilla por segundo sin parar, tardarías 54,5 años en recorrer el modelo entero (1,72 mil millones de pesos). El cambio que hizo Astra en la ronda 1 (236.210 pesos) te llevaría 2,7 días. El de Fable (26.590 pesos), 7,4 horas.</p>
 </div></div></section>
-
-
 
 <section id="quem"><div class="wrap">
 <p class="kicker">Para quién</p>
@@ -414,6 +415,8 @@
 <p class="usa">Usa la arena y las reglas</p></article>
 </div>
 </div></section>
+
+
 
 
 
@@ -452,6 +455,8 @@
 </article>
 </div>
 </div></section>
+
+
 
 
 
@@ -499,7 +504,7 @@
 <h3>La neurona 5.081</h3>
 <p class="bom">Dos IA, en salas separadas, modificaron la misma neurona.</p>
 <p>Entre 172.032 neuronas, Fable y Neon eligieron la n.º 5.081 del último piso sin ver lo que hacía el otro. Querían reducir el uso de rayas y de recursos de formato.</p>
-<p>Esa neurona siempre está activa, justo antes de la salida. Es un lugar lógico para buscar cómo ajustar el formato. La probabilidad de que ambas la eligieran era mayor que 1 en 172 mil. Dos IA de empresas distintas encontraron la misma estructura dentro del modelo.</p>
+<p>Esa neurona siempre está activa, justo antes de la salida. Es un lugar lógico para buscar cómo ajustar el formato. No es una casualidad de 1 en 172 mil: muestra una estructura real dentro del modelo, que dos IA de empresas distintas encontraron.</p>
 <p class="analogia"><b>Como en el día a día:</b> dos electricistas que no se conocen abren el mismo tablero eléctrico y apagan el mismo interruptor. Los dos dieron con el interruptor correcto.</p>
 <ul class="chips"><li>última capa (la 27)</li><li>Fable y Neon</li><li>siempre activa</li></ul>
 </div>
@@ -582,6 +587,8 @@
 
 
 
+
+
 <section id="importantes"><div class="wrap">
 <p class="kicker">Cuestiones importantes</p>
 <h2>Tres preguntas antes de entusiasmarte</h2>
@@ -644,6 +651,8 @@
 
 
 
+
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Antes de ejecutar el kit</p>
 <h2>Qué necesitas y qué no promete el kit</h2>
@@ -668,6 +677,8 @@
 </div>
 </div>
 </div></section>
+
+
 
 
 
@@ -698,6 +709,8 @@
 
 
 
+
+
 <!-- VIDEO: explicavideo programar-pesos -->
 
 
@@ -709,11 +722,13 @@
 <div class="numeros">
 <div class="numero"><b>65.536</b><span>filas de 16 dígitos probadas en el ejercicio de par o impar. Los dos métodos acertaron en todas. Sin el portero, el circuito nunca se activó.</span></div>
 <div class="numero"><b>45% → 0%</b><span>El mal hábito desapareció en el ejercicio. El 99,8% de las respuestas normales siguió igual y cambiaron 160 de 800 pesos.</span></div>
-<div class="numero"><b>24 × 92</b><span>puntajes de la evaluación. "¡Por supuesto! 🚀 **Robusto** — genial. ¡Espero haberte ayudado!" obtuvo 24. "El informe salió ayer. Las cifras coinciden con las del mes pasado." obtuvo 92.</span></div>
+<div class="numero"><b>24 × 92</b><span>puntajes de la evaluación, con dos ejemplos en portugués: "Certamente! 🚀 **Robusto** — ótimo. Espero ter ajudado!" (apertura hecha, negrita, emoji, raya y cierre de manual) obtuvo 24; "O relatório saiu ontem. Os números batem com o mês passado." (dos frases simples) obtuvo 92.</span></div>
 <div class="numero"><b>8 de 8</b><span>pruebas automáticas del kit superadas.</span></div>
 </div>
 <p class="sub fonte">Mark Kashef publicó los números de su experimento en diciembre de 2026. El resumen está en <a href="https://github.com/inematds/programar-pesos/blob/main/experimento/RESULTADOS.md" target="_blank" rel="noopener">experimento/RESULTADOS.md</a> (en portugués). La idea de programar en los pesos viene del artículo <a href="https://rikiyat.github.io/blog/weight-space-programming/" target="_blank" rel="noopener">Sparks of Weight-Space Programming</a>, de Rikiya Takehi, Jayden Teoh, Alex Zhang y Omar Khattab (MIT CSAIL, noviembre de 2026, en inglés). Los resultados del kit están en la carpeta <a href="https://github.com/inematds/programar-pesos/tree/main/provas" target="_blank" rel="noopener">provas</a>.</p>
 </div></section>
+
+
 
 
 
@@ -725,17 +740,19 @@
 <details><summary>¿Había una instrucción oculta en la prueba?</summary><p>No. Para calcular el puntaje, se ejecutó el modelo sin instrucciones adicionales y sin «pensar en voz alta». La única instrucción con ejemplos se usó en la prueba que mostró que el Qwen original solo acertaba 13 de 30.</p></details>
 <details><summary>El puntaje de conocimiento subió de 36 a 40. ¿El modelo se volvió más inteligente?</summary><p>No. En 40 preguntas, una diferencia de 4 puede deberse al azar. Además, con una respuesta corta es más fácil ir al grano.</p></details>
 <details><summary>¿Entonces los investigadores del MIT se equivocaron?</summary><p>No. En su experimento les resultó difícil enseñar una habilidad nueva. Aquí se usó otro modelo, una tarea muy específica que se activaba siempre con la misma señal y otras reglas.</p></details>
-<details><summary>¿Funciona en Ollama, en mi computadora?</summary><p>No se ha probado (revisa la pregunta 2). El cambio que hizo Astra en la ronda 2 depende de unos pocos pesos con valores muy altos. La compresión puede alterarlos. Esa prueba está prevista para la fase 2 del kit.</p></details>
+<details><summary>¿Funciona en Ollama, en mi computadora?</summary><p>No se ha probado (revisa la cuestión 2). El cambio que hizo Astra en la ronda 2 depende de unos pocos pesos con valores muy altos. La compresión puede alterarlos. Esa prueba está prevista para la fase 2 del kit.</p></details>
 </div>
 </div></div></section>
 
 
 
+
+
 <section class="fecho"><div class="wrap">
-<h2>¿Dejarías que una IA cambiara el modelo que usas por dentro?</h2>
-<p>El kit Programar en los pesos está disponible gratis en <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, directamente en internet.</p>
+<h2>¿Dejarías que una IA cambiara por dentro el modelo que usas?</h2>
+<p>El kit Programar en los pesos es gratis en <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, directo en internet.</p>
 <div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
-<p class="tresv"><a href="https://github.com/inematds/programar-pesos/blob/main/experimento/RESULTADOS.md" target="_blank" rel="noopener">Los números del experimento</a><a href="https://github.com/inematds/programar-pesos/blob/main/arena/REGRAS.md" target="_blank" rel="noopener">Las reglas de la arena</a><a href="https://github.com/inematds/programar-pesos" target="_blank" rel="noopener">El kit en GitHub</a></p>
+<p class="tresv"><a href="https://github.com/inematds/programar-pesos/blob/main/experimento/RESULTADOS.md" target="_blank" rel="noopener">Los números del experimento (en portugués)</a><a href="https://github.com/inematds/programar-pesos/blob/main/arena/REGRAS.md" target="_blank" rel="noopener">Las reglas de la arena (en portugués)</a><a href="https://github.com/inematds/programar-pesos" target="_blank" rel="noopener">El kit en GitHub</a></p>
 </div></section>
 
 </main>

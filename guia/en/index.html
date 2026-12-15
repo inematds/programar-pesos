@@ -364,37 +364,38 @@
 
 <main>
 
+
+
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">In one sentence</p>
-<p class="frase"><strong>You'll see how one AI reprograms another by changing a few numbers without training, and you'll try it on your own computer.</strong> This free kit has four things:</p>
+<p class="frase"><strong>You'll learn how one AI reprograms another by changing just a few numbers without training, and you'll test the idea on your computer.</strong> This free kit includes four things:</p>
 <ul class="tres-j">
-<li>two demos that run in under a second and show how it works: breaking a habit and teaching a model to tell even numbers from odd ones;</li>
-<li>a scoring tool that rates how AI-written any Portuguese or English text sounds on a scale from 0 to 100;</li>
-<li>rules and ready-to-use prompts to set up your own arena with Claude Code and Codex;</li>
-<li>a summary of Mark Kashef's experiment, including the numbers and what broke.</li>
+<li>two demos that run in under a second and show how it works: breaking a habit and teaching a model to tell even from odd;</li>
+<li>a tool that scores how AI-written any text sounds in Portuguese or English, on a scale from 0 to 100;</li>
+<li>rules and ready-to-use prompts so you can set up your own arena with Claude Code and Codex;</li>
+<li>a summary of Mark Kashef's experiment, with the numbers and what broke.</li>
 </ul>
-<h2 style="margin-top:44px">What is weight programming?</h2>
-<p class="sub">Inside every AI model is a huge list of numbers called <strong>weights</strong>. Think of each weight as a dimmer knob on the wall. Turn it a little and the light changes a little. Everything the model knows and how it responds depend on how those knobs are set. Weight programming means opening the model file and turning just the right knobs by hand, without retraining the whole model.</p>
+<h2 style="margin-top:44px">What is programming in the weights?</h2>
+<p class="sub">Inside every AI model is a huge list of numbers called <strong>weights</strong>. Think of each weight as a dimmer knob on the wall. Turn it a little and the light changes a little. What the model knows and how it responds depend on how those knobs are set. When you program in the weights, you open the model file and turn just the right knobs by hand, without retraining the whole model.</p>
 <ul class="tres-j">
-<li><b>Neuron:</b> a small group of weights that lights up when it sees a pattern, like an em dash or the start of a list. The model in the experiment has 172,032 neurons.</li>
-<li><b>Layer:</b> a floor in a 28-story building. The question comes in at ground level and travels up one floor at a time. The answer comes out at the top. The floors are numbered starting at 0, so the top floor is 27.</li>
+<li><b>Neuron:</b> a small group of weights that lights up when it spots a pattern, like an em dash or the start of a list. The model in the experiment has 172,032 neurons.</li>
+<li><b>Layer:</b> one floor in a 28-story building. The question comes in at the ground floor and goes up one floor at a time. The answer comes out at the top. The floors are numbered starting at 0, so the top floor is 27.</li>
 <li><b>Attention:</b> the part that lets each word look back at earlier words, like rereading a sentence to figure out who “he” refers to.</li>
 </ul>
 <div class="tabela-wrap">
+<p class="arraste">Swipe sideways if the table doesn't fit on your screen.</p>
 <table class="tabela t-ab">
-<thead><tr><th></th><th>Before: Training (fine-tuning)</th><th>Now: Weight programming</th></tr></thead>
+<thead><tr><th></th><th>Before: training (fine-tuning)</th><th>Now: programming in the weights</th></tr></thead>
 <tbody>
-<tr><th>How it works</th><td>You provide thousands of examples and a program gradually adjusts the weights on its own.</td><td>An AI looks inside the model, finds the weights behind the habit, and calculates how to change them.</td></tr>
-<tr><th>Can you pinpoint the change?</th><td>No. The change is spread out.</td><td>Yes. “Layer 27, neuron 5,081.”</td></tr>
-<tr><th>How much changes?</th><td>Many weights across the model.</td><td>0.0016% to 0.58% of the weights in the experiment.</td></tr>
-<tr><th>What do you need?</th><td>Examples, a graphics card, and hours of training.</td><td>An open model, a leading AI, and 20 to 35 runs of the model.</td></tr>
+<tr><th>How it works</th><td>You show the model thousands of examples, and a program gradually adjusts the weights on its own.</td><td>An AI looks inside the model, finds the weights behind the habit, and uses a calculation to update them.</td></tr>
+<tr><th>Can you pinpoint the change?</th><td>No, the changes are spread out.</td><td>Yes, down to “layer 27, neuron 5,081.”</td></tr>
+<tr><th>How much changes</th><td>Many weights across the model.</td><td>Between 0.0016% and 0.58% of the weights in the experiment.</td></tr>
+<tr><th>What you need</th><td>Examples, a graphics card, and hours of training.</td><td>Access to the model's weights, a state-of-the-art AI, and 20 to 35 runs of the model.</td></tr>
 </tbody>
 </table>
 </div>
-<p class="analogia"><b>To get a sense of the scale:</b> if you turned one knob a second without stopping, it would take 54.5 years to get through the whole model (1.72 billion weights). Astra's change in round 1 (236,210 weights) would take 2.7 days. Fable's change (26,590 weights) would take 7.4 hours.</p>
+<p class="analogia"><b>To get a sense of the scale:</b> If you turned one knob every second without a break, it would take 54.5 years to get through the entire model (1.72 billion weights). Astra's change in round 1 (236,210 weights) would take 2.7 days. Fable's change (26,590 weights) would take 7.4 hours.</p>
 </div></div></section>
-
-
 
 <section id="quem"><div class="wrap">
 <p class="kicker">Who it is for</p>
@@ -414,6 +415,8 @@
 <p class="usa">Use the arena and its rules.</p></article>
 </div>
 </div></section>
+
+
 
 
 
@@ -452,6 +455,8 @@
 </article>
 </div>
 </div></section>
+
+
 
 
 
@@ -499,7 +504,7 @@
 <h3>Neuron No. 5,081</h3>
 <p class="bom">Two AIs working separately changed the same neuron.</p>
 <p>Out of 172,032 neurons, Fable and Neon independently picked No. 5,081 in the final layer to cut back on em dashes and formatting.</p>
-<p>This neuron is always active, right before the model produces its response. That makes it a natural place to look for something that controls formatting. The odds were better than 1 in 172 thousand. Two AIs from different companies independently found the same feature inside the model.</p>
+<p>This neuron is always active, right before the model produces its response. That makes it a natural place to look for something that controls formatting. So it is not a 1-in-172,000 miracle: it shows a real structure inside the model, one that two AIs from different companies both found.</p>
 <p class="analogia"><b>Like in everyday life:</b> two electricians who’ve never met open the same breaker panel and flip the same breaker. Each found the one that controls the circuit.</p>
 <ul class="chips"><li>final layer (layer 27)</li><li>Fable and Neon</li><li>always active</li></ul>
 </div>
@@ -582,6 +587,8 @@
 
 
 
+
+
 <section id="importantes"><div class="wrap">
 <p class="kicker">Important questions</p>
 <h2>Three questions before you get excited</h2>
@@ -644,6 +651,8 @@
 
 
 
+
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Before you run the kit</p>
 <h2>What you need and what the kit can’t promise</h2>
@@ -668,6 +677,8 @@
 </div>
 </div>
 </div></section>
+
+
 
 
 
@@ -698,6 +709,8 @@
 
 
 
+
+
 <!-- VIDEO: explicavideo programar-pesos -->
 
 
@@ -709,11 +722,13 @@
 <div class="numeros">
 <div class="numero"><b>65,536</b><span>rows of 16 digits were tested in the even-or-odd demo. Both methods got every row right, and the circuit never turned on without the gatekeeper.</span></div>
 <div class="numero"><b>45% → 0%</b><span>the unwanted habit disappeared in the habit demo. 99.8% of normal responses stayed the same, and 160 of 800 weights changed.</span></div>
-<div class="numero"><b>24 × 92</b><span>scores from the rubric. "Absolutely! 🚀 **Robust** — great. Hope that helped!" scored 24. "The report came out yesterday. The numbers match last month’s." scored 92.</span></div>
+<div class="numero"><b>24 × 92</b><span>scores from the rubric, on two Portuguese examples: "Certamente! 🚀 **Robusto** — ótimo. Espero ter ajudado!" (canned opener, bold, emoji, dash and stock closing) scored 24; "O relatório saiu ontem. Os números batem com o mês passado." (two plain sentences) scored 92.</span></div>
 <div class="numero"><b>8 of 8</b><span>automated tests for the kit passed.</span></div>
 </div>
 <p class="sub fonte">Sources include Mark Kashef’s December 2026 experiment. He published the numbers, which are summarized in <a href="https://github.com/inematds/programar-pesos/blob/main/experimento/RESULTADOS.md" target="_blank" rel="noopener">experimento/RESULTADOS.md</a> (in Portuguese). The idea of programming in weight space comes from <a href="https://rikiyat.github.io/blog/weight-space-programming/" target="_blank" rel="noopener">Sparks of Weight-Space Programming</a> by Rikiya Takehi, Jayden Teoh, Alex Zhang, and Omar Khattab (MIT CSAIL, November 2026, in English). The kit’s output is in the <a href="https://github.com/inematds/programar-pesos/tree/main/provas" target="_blank" rel="noopener">provas</a> folder.</p>
 </div></section>
+
+
 
 
 
@@ -731,11 +746,13 @@
 
 
 
+
+
 <section class="fecho"><div class="wrap">
 <h2>Would you let an AI change the weights inside the model you use?</h2>
-<p>The Programming in the Weights kit is free to use right in your browser at <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>.</p>
+<p>The Programming in Weights kit is free at <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, right on the web.</p>
 <div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
-<p class="tresv"><a href="https://github.com/inematds/programar-pesos/blob/main/experimento/RESULTADOS.md" target="_blank" rel="noopener">The experiment results</a><a href="https://github.com/inematds/programar-pesos/blob/main/arena/REGRAS.md" target="_blank" rel="noopener">The arena rules</a><a href="https://github.com/inematds/programar-pesos" target="_blank" rel="noopener">The kit on GitHub</a></p>
+<p class="tresv"><a href="https://github.com/inematds/programar-pesos/blob/main/experimento/RESULTADOS.md" target="_blank" rel="noopener">The experiment results (in Portuguese)</a><a href="https://github.com/inematds/programar-pesos/blob/main/arena/REGRAS.md" target="_blank" rel="noopener">The arena rules (in Portuguese)</a><a href="https://github.com/inematds/programar-pesos" target="_blank" rel="noopener">The kit on GitHub</a></p>
 </div></section>
 
 </main>
