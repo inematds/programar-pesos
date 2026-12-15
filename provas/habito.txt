@@ -1,0 +1,6 @@
+direção achada x direção real: 0.975 (1,0 = idêntica)
+pesos mudados: 160 de 800 (20.0%)
+vício no modo assistente: 45% -> 0%
+acerto no modo assistente: 55% -> 100%
+acerto no modo normal: 100% -> 100% (respostas iguais: 99.8%)
+RESULTADO: OK

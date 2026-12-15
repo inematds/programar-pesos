@@ -1,0 +1,98 @@
+[
+  {
+    "bits": 6,
+    "entradas_testadas": 64,
+    "exaustivo": true,
+    "base_acerta_paridade": 0.3438,
+    "contar_e_dobrar": {
+      "acerto": 1.0,
+      "neuronios": 6,
+      "pesos_novos": 54,
+      "liga_sem_gatilho": 0
+    },
+    "revezamento_xor": {
+      "acerto": 1.0,
+      "neuronios": 12,
+      "pesos_novos": 48,
+      "etapas": 3,
+      "liga_sem_gatilho": 0
+    },
+    "tarefa_antiga": {
+      "antes": 1.0,
+      "depois": 1.0
+    },
+    "pesos_do_modelo_base": 73
+  },
+  {
+    "bits": 12,
+    "entradas_testadas": 4096,
+    "exaustivo": true,
+    "base_acerta_paridade": 0.5945,
+    "contar_e_dobrar": {
+      "acerto": 1.0,
+      "neuronios": 12,
+      "pesos_novos": 180,
+      "liga_sem_gatilho": 0
+    },
+    "revezamento_xor": {
+      "acerto": 1.0,
+      "neuronios": 24,
+      "pesos_novos": 96,
+      "etapas": 4,
+      "liga_sem_gatilho": 0
+    },
+    "tarefa_antiga": {
+      "antes": 0.981689453125,
+      "depois": 0.981689453125
+    },
+    "pesos_do_modelo_base": 121
+  },
+  {
+    "bits": 16,
+    "entradas_testadas": 65536,
+    "exaustivo": true,
+    "base_acerta_paridade": 0.5812,
+    "contar_e_dobrar": {
+      "acerto": 1.0,
+      "neuronios": 16,
+      "pesos_novos": 304,
+      "liga_sem_gatilho": 0
+    },
+    "revezamento_xor": {
+      "acerto": 1.0,
+      "neuronios": 30,
+      "pesos_novos": 120,
+      "etapas": 4,
+      "liga_sem_gatilho": 0
+    },
+    "tarefa_antiga": {
+      "antes": 0.9830474853515625,
+      "depois": 0.9830474853515625
+    },
+    "pesos_do_modelo_base": 153
+  },
+  {
+    "bits": 20,
+    "entradas_testadas": 20000,
+    "exaustivo": false,
+    "base_acerta_paridade": 0.5837,
+    "contar_e_dobrar": {
+      "acerto": 1.0,
+      "neuronios": 20,
+      "pesos_novos": 460,
+      "liga_sem_gatilho": 0
+    },
+    "revezamento_xor": {
+      "acerto": 1.0,
+      "neuronios": 42,
+      "pesos_novos": 168,
+      "etapas": 5,
+      "liga_sem_gatilho": 0
+    },
+    "tarefa_antiga": {
+      "antes": 0.9992,
+      "depois": 0.9992
+    },
+    "pesos_do_modelo_base": 185
+  }
+]

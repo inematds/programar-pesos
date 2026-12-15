@@ -1,0 +1,5 @@
+ 6 bits |     64 entradas (todas) | base 34% | contar 100% (54 pesos) | revezamento 100% (48 pesos, 3 etapas) | sem gatilho ligou 0 | maioria 100%->100%
+12 bits |   4096 entradas (todas) | base 59% | contar 100% (180 pesos) | revezamento 100% (96 pesos, 4 etapas) | sem gatilho ligou 0 | maioria 98%->98%
+16 bits |  65536 entradas (todas) | base 58% | contar 100% (304 pesos) | revezamento 100% (120 pesos, 4 etapas) | sem gatilho ligou 0 | maioria 98%->98%
+20 bits |  20000 entradas (sorteadas) | base 58% | contar 100% (460 pesos) | revezamento 100% (168 pesos, 5 etapas) | sem gatilho ligou 0 | maioria 100%->100%
+RESULTADO: OK

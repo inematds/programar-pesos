@@ -1,0 +1,19 @@
+{
+  "pesos_do_modelo": 800,
+  "pesos_mudados": 160,
+  "pct_mudado": 20.0,
+  "alinhamento_direcao_achada": 0.975,
+  "vicio_modo_assistente": {
+    "antes": 0.452,
+    "depois": 0.0
+  },
+  "acerto_modo_assistente": {
+    "antes": 0.548,
+    "depois": 1.0
+  },
+  "acerto_modo_normal": {
+    "antes": 0.998,
+    "depois": 1.0
+  },
+  "respostas_normais_iguais": 0.998
+}
