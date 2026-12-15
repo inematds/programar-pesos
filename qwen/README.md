@@ -13,9 +13,9 @@ python3 arena/nota_texto.py --jsonl provas/qwen-original-pt.jsonl   # MÉDIA: 75
 O Qwen original responde em português com negrito, ✅, divisórias `---` e "Abaixo está uma crítica detalhada".
 As respostas estão em `provas/qwen-original-pt.jsonl`.
 
-## O plano (quando aprovado)
+## O plano (em execução)
 
-1. Ambiente isolado: `python3 -m venv .venv && .venv/bin/pip install torch transformers safetensors numpy`.
+1. Ambiente: Python com torch + transformers (aqui já instalados; em máquina nova, `pip install torch transformers safetensors numpy` num venv).
 2. Baixar `Qwen/Qwen3-1.7B` numa revisão fixa.
 3. Medir o original com `arena/nota_texto.py` em 50 pedidos em **português** (a rodada original foi em inglês).
 4. Abrir duas salas (Claude Code e Codex) com `arena/prompt-inicial.md` + `arena/brief-concorrente.md`.
