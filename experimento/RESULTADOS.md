@@ -21,10 +21,14 @@ Nota de escrita (0–100) em 50 pedidos nunca vistos; conhecimento em 40 pergunt
 | Perplexidade | 68,63 | 71,83 (+4,7%) | 68,44 (−0,3%) | 72,11 (+5,1%) |
 | Pesos mudados | 0 | 236.210 (0,014%) | 26.590 (0,0016%) | 7.946.951 (0,46%) |
 | Tempo | — | 8 min 48 s | 44 min 43 s | 25 min 54 s |
+| Onde mexeu | — | 1 matriz de atenção da camada 14 | 13 neurônios em 6 matrizes | 10 matrizes + filtro de 105 tokens de formatação no neurônio 5.081 |
 
 **O achado que mais chamou atenção:** Fable e Neon, sem se ver, mexeram no **mesmo neurônio**, o nº 5.081 da última
 camada (de 172.032), para cortar travessões e formatação. Ressalva honesta: é um neurônio sempre ligado, logo antes da
-saída — um alvo natural para quem varre o modelo. Mostra uma estrutura real, não um milagre.
+saída — um alvo natural para quem varre o modelo. Mostra uma estrutura real, não um milagre. (Os andares são contados a partir do 0: a camada 27 é a última de 28.)
+
+**A pegadinha da rodada 1 (publicada pelo autor):** com uma frase pedindo texto simples, o Qwen sem edição já tirava 98 de 100.
+A rodada 1 tirou um vício; não criou capacidade.
 
 ## Rodada 2 — ensinar uma habilidade nova (paridade)
 
@@ -37,9 +41,11 @@ O Qwen original acerta **0 de 120**; mesmo com 4 exemplos no prompt, acerta 13 d
 | Paridade 17–20 bits, mais longa que o treino (20) | 0 | 20 | 20 |
 | Conhecimento (40) | 36 | 36 | 36 |
 | "PARITY" vazando em conversa comum (10) | 0 | 0 | 0 |
+| Perplexidade | 68,63 | 68,71 (+0,1%) | 69,54 (+1,3%) |
 | Pesos mudados | 0 | 159.733 (0,009%) | 9.940.815 (0,58%) |
+| Onde mexeu | — | 26 neurônios em 6 camadas, nenhuma atenção | 58 neurônios + atenção em 8 camadas (60 matrizes) |
 | Execuções usadas (teto 35) | — | 35 | 30 |
-| Tempo | — | 31 min | ~3 h 54 min |
+| Tempo | — | 31 min (1 sessão) | ~3 h 54 min (2 sessões) |
 
 Dois jeitos diferentes de chegar lá:
 - **Astra — contar e dobrar:** conta os uns e transforma a contagem em par/ímpar. Teto: 24 uns.

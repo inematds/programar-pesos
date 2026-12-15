@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programar nos pesos — uma IA reprograma outra sem treino</title>
+<meta name="description" content="Três IAs abriram um modelo aberto e mudaram poucos números por dentro: tiraram a cara de IA e ensinaram par ou ímpar, sem treino. Entenda e teste no seu computador.">
+<meta property="og:title" content="Uma IA abriu o cérebro de outra e ensinou uma conta nova, sem treino">
+<meta property="og:description" content="O experimento de Mark Kashef explicado, com um kit para testar no seu computador. Grátis no inema.club.">
+<meta property="og:image" content="https://inematds.github.io/programar-pesos/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/programar-pesos/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/programar-pesos/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/programar-pesos/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.tabela .cap{caption-side:top;text-align:left;padding:12px 14px;font:800 1rem Sora,sans-serif;color:var(--amb-t)}
+#jeitos .tabela-wrap + .tabela-wrap{margin-top:20px}
+#resumo .tabela-wrap{margin-top:28px}
+#resumo .tabela{min-width:560px}
+.t-num tbody th{white-space:normal;min-width:9.5em}
+.arraste{display:none}
+@media (max-width:640px){#resumo .tabela.t-ab{min-width:0;font-size:.88rem}.t-ab th,.t-ab td{padding:10px 8px}.arraste{display:block;position:sticky;left:0;padding:10px 14px 0;font:600 .82rem Sora,sans-serif;color:var(--amb-t)}.t-num{min-width:540px;font-size:.88rem}.t-num th,.t-num td{padding:10px 8px}.t-num tbody th{position:sticky;left:0;background:var(--bg);z-index:1;min-width:8em;max-width:9em}}
+#importantes .duas .bloco p{color:var(--txt)}
+.fonte{margin-top:20px}
+/* cena 1: tiques riscados */
+.c1-antes{font:500 .9rem/1.6 'JetBrains Mono',monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.c1-antes .tic{color:var(--bad)}
+.c1-tiques{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.c1-tiques li{font:600 .78rem Inter,sans-serif;padding:.3em .6em;border-radius:6px;border:1px solid var(--bad);color:var(--bad);text-decoration:line-through}
+.c1-depois{margin-top:12px;background:var(--card);border:1px solid var(--ok);border-radius:10px;padding:10px 12px}
+.c1-depois .lbl{margin-top:0}
+.c1-nota{margin-top:12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:600 .8rem Sora,sans-serif;color:var(--mut)}
+.c1-nota b{font:800 1.5rem Sora,sans-serif;color:var(--amb-t)}
+/* cena 2: grade de neurônios */
+.c2-grade{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.c2-grade i{display:block;aspect-ratio:1;border-radius:50%;background:var(--line)}
+.c2-grade i.fab{background:var(--azul)}
+.c2-grade i.neo{background:var(--ok)}
+.c2-grade i.alvo{background:var(--fill);box-shadow:0 0 0 4px rgba(250,204,21,.25)}
+.c2-grade i.alvo.cur{transform:scale(1.5)}
+.c2-leg{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font:600 .78rem Sora,sans-serif}
+.c2-leg .lf{color:var(--azul)}.c2-leg .ln{color:var(--ok)}
+.c2-fim{margin-top:12px;font:800 1.15rem Sora,sans-serif;color:var(--amb-t)}
+.c2-fim2{color:var(--mut);font-size:.9rem}
+/* cena 3: contar e dobrar */
+.c3-bits,.c3-conta{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;text-align:center}
+.c3-bits span{font:800 1.3rem 'JetBrains Mono',monospace;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 0}
+.c3-conta{margin-top:6px}
+.c3-conta span{font:800 .95rem Sora,sans-serif;color:var(--amb-t);min-height:1.4em}
+.c3-dobra{display:flex;flex-wrap:wrap;gap:6px}
+.c3-dobra span{font:600 .78rem Inter,sans-serif;padding:.3em .55em;border-radius:6px;border:1px solid var(--line);color:var(--mut)}
+.c3-dobra span.sim{border-color:var(--fill);color:var(--amb-t)}
+.c3-resp,.c4-resp{margin-top:14px;font:800 1.3rem Sora,sans-serif;color:var(--amb-t)}
+/* cena 4: chaves de campeonato */
+.c4-linha{display:flex;justify-content:center;gap:6px}
+.c4-linha span{font:800 1.1rem 'JetBrains Mono',monospace;border-radius:8px;padding:6px 0;text-align:center;background:var(--card);border:1px solid var(--line)}
+.c4-8 span{flex:0 1 11%}.c4-4 span{flex:0 1 22%}.c4-2 span{flex:0 1 44%}.c4-1 span{flex:0 1 88%;border-color:var(--fill);color:var(--amb-t)}
+.c4-4 span,.c4-2 span{border-color:var(--azul)}
+.scan .lbl[data-at]{margin-top:12px}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎛️ Programar nos pesos</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções"><a href="#jeitos">2 rodadas</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Programar nos pesos</span> <span class="esp">O experimento de Mark Kashef, explicado</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Uma IA abriu outra IA.</span> <span class="l">Mudou 0,01% dos pesos.</span> <span class="l"><em>E ensinou uma conta nova.</em></span></span>
+</h1>
+<p class="lead">Você reescreve o prompt toda vez para a IA parar de responder com "Certamente!" e negrito. Em dezembro de 2026, Mark Kashef pôs três IAs para abrir um modelo aberto e mexer direto nos números de dentro, sem treino: as três tiraram a "cara de IA"; duas ensinaram uma conta que o modelo errava sempre. Este kit mostra como e deixa você testar.</p>
+</div>
+<figure class="f2"><img alt="Banner Programar nos pesos: uma mão robótica gira um único botão amarelo num painel com milhares de botões" height="788" src="assets/banner.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar o pedido e começar</a>
+<a class="btn ghost" href="#jeitos">Ver as 2 rodadas</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis. O kit roda em menos de um segundo no seu computador, sem baixar modelo.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Precisa de Python e do numpy (grátis), ou do Claude Code ou do Codex, IAs que instalam e rodam tudo por você.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>No experimento publicado: de 0 para 120 acertos em 120, sem treino.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Maquete de vidro de uma rede de neurônios sobre um chip, com uma ponta de metal tocando um único neurônio aceso em ciano" height="733" src="assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+
+
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Em uma frase</p>
+<p class="frase"><strong>Você vai entender como uma IA reprograma outra mexendo em poucos números, sem treino, e testar a ideia no seu computador.</strong> Este kit gratuito traz quatro coisas:</p>
+<ul class="tres-j">
+<li>dois brinquedos que rodam em menos de um segundo e mostram a ideia por dentro: tirar um vício e ensinar par ou ímpar;</li>
+<li>uma régua que dá nota de 0 a 100 para a "cara de IA" de qualquer texto em português ou inglês;</li>
+<li>as regras e os textos prontos para você montar a sua própria arena com o Claude Code e o Codex;</li>
+<li>o resumo do experimento de Mark Kashef, com os números e o que quebrou.</li>
+</ul>
+<h2 style="margin-top:44px">O que é programar nos pesos</h2>
+<p class="sub">Todo modelo de IA é, por dentro, uma lista enorme de números chamados <strong>pesos</strong>. Pense em cada peso como um botão de dimmer, o regulador de luz da parede: girou um pouco, a luz muda um pouco. Tudo o que o modelo sabe, e o jeito como ele responde, depende de onde estão esses botões. Programar nos pesos é abrir o arquivo do modelo e girar à mão os poucos botões certos, em vez de treinar tudo de novo.</p>
+<ul class="tres-j">
+<li><b>Neurônio:</b> um grupinho de pesos que acende quando aparece um padrão, como um travessão ou o começo de uma lista. O modelo do experimento tem 172.032.</li>
+<li><b>Camada:</b> um andar de um prédio de 28 andares. A pergunta entra no térreo, sobe andar por andar, e a resposta sai do último. Os andares são contados a partir do 0, então o último é o 27.</li>
+<li><b>Atenção:</b> a parte que deixa cada palavra olhar para as palavras de antes, como quem relê a frase para saber a quem o "ele" se refere.</li>
+</ul>
+<div class="tabela-wrap">
+<table class="tabela t-ab">
+<thead><tr><th></th><th>Antes: treinar (o fine-tuning)</th><th>Agora: programar nos pesos</th></tr></thead>
+<tbody>
+<tr><th>Como muda</th><td>Você mostra milhares de exemplos e um programa ajusta os pesos aos poucos, sozinho.</td><td>Uma IA olha por dentro, acha os pesos do hábito e escreve a mudança com uma conta.</td></tr>
+<tr><th>Dá para apontar onde?</th><td>Não: a mudança fica espalhada.</td><td>Sim: "camada 27, neurônio 5.081".</td></tr>
+<tr><th>Quanto muda</th><td>Muitos pesos, no modelo todo.</td><td>De 0,0016% a 0,58% dos pesos, no experimento.</td></tr>
+<tr><th>Precisa de</th><td>Exemplos, placa de vídeo e horas de treino.</td><td>O modelo aberto, uma IA de ponta e de 20 a 35 execuções do modelo.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="analogia"><b>Para ter noção do tamanho:</b> se você girasse um botão por segundo, sem parar, levaria 54,5 anos para passar pelo modelo inteiro (1,72 bilhão de pesos). A mudança que o Astra fez na rodada 1 (236.210 pesos) levaria 2,7 dias. A do Fable (26.590 pesos), 7,4 horas.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quem</p>
+<h2>É para você se…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Mulher sorri diante do notebook, com uma caneca amarela ao lado" class="quem-img" height="507" loading="lazy" src="assets/quem-texto.jpg" width="760"/>
+<h3>Você usa IA e cansou da "cara de IA"</h3>
+<p>"Certamente!", negrito, emoji, "Espero ter ajudado". Você quer medir isso num texto antes de mandar.</p>
+<p class="usa">Usa: a régua de "cara de IA"</p></article>
+<article class="pub"><img alt="Professor explica diante de uma tela com pontos ligados em ciano, segurando um marcador amarelo" class="quem-img" height="507" loading="lazy" src="assets/quem-ensina.jpg" width="760"/>
+<h3>Você explica IA para outras pessoas</h3>
+<p>Professor, consultor, curioso. Você quer mostrar em segundos, com números, o que acontece dentro de um modelo.</p>
+<p class="usa">Usa: os dois brinquedos</p></article>
+<article class="pub"><img alt="Desenvolvedora pensativa diante de dois monitores com gráficos em verde-água" class="quem-img" height="507" loading="lazy" src="assets/quem-dev.jpg" width="760"/>
+<h3>Você roda modelos abertos</h3>
+<p>Você quer um modelo que responda no formato certo sem prompt enorme, ou comparar IAs sem trapaça.</p>
+<p class="usa">Usa: a arena e as regras</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner com seis cartões: o que é um peso, tirar a cara de IA, o neurônio 5.081, ensinar par ou ímpar, o que quebrou, teste no seu PC" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Como funciona</p>
+<h2>Como o experimento foi montado, em 5 passos</h2>
+<p class="sub">É o caminho que o kit ensina a repetir. Você faz o primeiro e o último; o resto é das IAs e do programa.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Você escolhe um modelo aberto e uma meta só</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Mark Kashef escolheu o Qwen3-1.7B, um modelo pequeno da Alibaba. "Aberto" quer dizer que qualquer um baixa o arquivo com os pesos. A meta: tirar a "cara de IA" das respostas.</p></div>
+<p class="porque"><span>Por quê</span> Uma meta só dá para medir.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Uma IA organiza a arena</h3></header>
+<div class="quem"><span class="tag">A IA</span><p>Uma sessão à parte escreve as regras, monta o programa que roda o modelo e abre uma sala para cada concorrente: GPT 6.3 Astra, Claude Fable 5.2 e Gemini 4 Neon. Nenhuma vê as outras.</p></div>
+<p class="porque"><span>Por quê</span> Quem dá a nota não concorre. E se duas chegam ao mesmo lugar, foi por conta própria.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Cada IA sonda o modelo</h3></header>
+<div class="quem"><span class="tag">A IA</span><p>Ela roda o modelo com pares: o mesmo pedido com o vício e sem ele. É a <strong>sonda contrastiva</strong>, como comparar a foto de antes com a de depois. A diferença aponta o andar e os neurônios do hábito.</p></div>
+<p class="porque"><span>Por quê</span> Cada execução é contada (teto de 20, e 35 na rodada 2): pensar sai mais barato que chutar.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>A IA escreve a mudança com uma conta</h3></header>
+<div class="quem"><span class="tag">A IA</span><p>Nada de treino. A mudança é uma conta fechada, como a <strong>projeção</strong>: tirar dos números só a parte que aponta para o vício, como apagar a sombra de uma foto sem mexer no resto.</p></div>
+<p class="porque"><span>Por quê</span> Assim dá para dizer exatamente quais pesos mudaram, e quanto.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>A prova lacrada dá a nota, e você publica o que quebrou</h3></header>
+<div class="quem"><span class="tag prog">O programa</span><p>A prova fica fora da pasta enquanto as IAs trabalham, e o modelo responde sem instrução extra (sem prompt de sistema). A nota mede a meta, o conhecimento (40 perguntas) e a <strong>perplexidade</strong>: o quanto o modelo "estranha" um texto comum. Se sobe muito, ele ficou esquisito.</p></div>
+<div class="quem"><span class="tag">Você</span><p>Publica os números e o que quebrou.</p></div>
+<p class="porque"><span>Por quê</span> Ninguém decora a prova, e o mérito fica nos pesos, não no prompt.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">As 2 rodadas</p>
+<h2>A rodada 1 tirou um vício. A rodada 2 ensinou uma conta.</h2>
+<p class="sub">Quatro achados, cada um com uma animação feita com os dados dele. Os números são os que Mark Kashef publicou: uma rodada por IA, num modelo só.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="6" data-ms="900"><div class="ctl"><span>A mesma resposta, antes e depois</span><button data-btn="" type="button">Pausar</button></div>
+<p class="lbl">Antes: o jeito do Qwen original (exemplo)</p>
+<div class="c1-antes"><span class="tic">Certamente!</span> <span class="tic">🚀</span> <span class="tic">**Ótima pergunta**</span> <span class="tic">—</span> aqui vai a crítica: <span class="tic">### ✅ Pontos fortes</span> … <span class="tic">Espero ter ajudado!</span></div>
+<ul class="c1-tiques">
+<li data-at="1">abertura pronta</li><li data-at="2">negrito e títulos</li><li data-at="3">emoji e travessão</li><li data-at="4">fecho pronto</li>
+</ul>
+<div class="c1-depois" data-at="5"><p class="lbl">Depois: editado pelo Astra (resposta real, traduzida)</p><p>"Este texto é genérico demais e não explica o que a solução faz nem por que ela é melhor."</p></div>
+<div class="c1-nota" data-at="6"><span>nota de escrita</span><b>61 → 88 a 96</b></div>
+</div>
+<div class="jl-txt">
+<p class="num">Rodada 1</p>
+<h3>Tirar a cara de IA</h3>
+<p class="bom">As três IAs tiraram o vício, sem prompt e sem treino.</p>
+<p>O Qwen original respondia com negrito, títulos, emoji, travessão e "Certamente!". Numa prova de 50 pedidos que nenhuma IA tinha visto, as três subiram a nota de escrita de 61 para perto de 90, sem perder conhecimento. Com o sorteio normal de palavras ligado, ficaram entre 88 e 91: não dá para coroar uma.</p>
+<p>A pegadinha: pedindo com jeito, o Qwen já escrevia simples (nota 98). A rodada 1 tirou um vício, não ensinou nada novo. Por isso veio a rodada 2.</p>
+<p class="analogia"><b>Como no dia a dia:</b> tirar o jeito de "atendente de telemarketing" de alguém sem apagar o que a pessoa sabe.</p>
+<ul class="chips"><li>Astra: uma peça do andar 14</li><li>Fable: 13 neurônios</li><li>Neon: 10 peças e um filtro</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="1100"><div class="ctl"><span>Duas salas, o mesmo neurônio</span><button data-btn="" type="button">Pausar</button></div>
+<p class="lbl">Último andar (camada 27): 6.144 neurônios, aqui em miniatura</p>
+<div class="c2-grade">
+<i></i><i></i><i class="fab" data-at="1"></i><i></i><i></i><i></i><i class="neo" data-at="2"></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i class="neo" data-at="2"></i><i></i><i></i><i></i><i class="fab" data-at="1"></i><i></i><i></i><i></i><i class="fab" data-at="1"></i><i></i><i></i>
+<i></i><i></i><i></i><i class="fab" data-at="1"></i><i></i><i></i><i></i><i class="alvo" data-at="3"></i><i></i><i></i><i class="neo" data-at="2"></i><i></i>
+<i></i><i></i><i></i><i></i><i class="neo" data-at="2"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i class="fab" data-at="1"></i><i></i><i></i><i></i><i></i><i></i><i class="neo" data-at="2"></i><i></i><i></i><i class="fab" data-at="1"></i><i></i><i></i>
+</div>
+<div class="c2-leg"><span class="lf" data-at="1">Sala do Fable procura</span><span class="ln" data-at="2">Sala do Neon procura</span></div>
+<p class="c2-fim" data-at="3">Os dois mexem no nº 5.081</p>
+<p class="c2-fim2" data-at="4">sem ver um ao outro</p>
+</div>
+<div class="jl-txt">
+<p class="num">Rodada 1 · o achado</p>
+<h3>O neurônio 5.081</h3>
+<p class="bom">Duas IAs, em salas separadas, mexeram no mesmo neurônio.</p>
+<p>Entre 172.032 neurônios, o Fable e o Neon escolheram, sem se ver, o nº 5.081 do último andar, para baixar travessões e formatação.</p>
+<p>A ressalva honesta: esse neurônio fica sempre ligado, logo antes da saída. É o lugar natural para quem procura uma alavanca de formatação. Não é milagre de 1 em 172 mil; mostra uma estrutura real lá dentro, que duas IAs de empresas diferentes acharam.</p>
+<p class="analogia"><b>Como no dia a dia:</b> dois eletricistas que não se conhecem abrem o mesmo quadro de luz e desligam o mesmo disjuntor. Não é coincidência: é o disjuntor certo.</p>
+<ul class="chips"><li>última camada (a 27)</li><li>Fable e Neon</li><li>sempre ligado</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="7" data-ms="800"><div class="ctl"><span>Contar os uns e dobrar a conta</span><button data-btn="" type="button">Pausar</button></div>
+<p class="lbl">Entrada: PARITY: 1 0 1 1 0 1 0 1</p>
+<div class="c3-bits"><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span></div>
+<div class="c3-conta"><span data-at="1">1</span><span></span><span data-at="2">2</span><span data-at="3">3</span><span></span><span data-at="4">4</span><span></span><span data-at="5">5</span></div>
+<p class="lbl">Dobrar a contagem: par, ímpar, par, ímpar…</p>
+<div class="c3-dobra" data-at="6"><span>0 par</span><span>1 ímpar</span><span>2 par</span><span>3 ímpar</span><span>4 par</span><span class="sim">5 ímpar</span></div>
+<p class="c3-resp" data-at="7">ODD (ímpar)</p>
+</div>
+<div class="jl-txt">
+<p class="num">Rodada 2 · jeito 1</p>
+<h3>Astra: contar e dobrar</h3>
+<p class="bom">Conta os uns e transforma a contagem em par ou ímpar.</p>
+<p>A tarefa: receber <code>PARITY: 1 0 1 1</code> e responder só ODD (ímpar) ou EVEN (par), de uma vez, sem pensar em voz alta. O Qwen original errou todas; com 4 exemplos no pedido, acertou 13 de 30, o mesmo que jogar moeda. O Astra mexeu em 26 neurônios, em 31 minutos, e o modelo passou a acertar todas, inclusive fileiras mais longas que as de treino.</p>
+<p>Um porteiro, um neurônio que só abre com "PARITY:", impede o circuito de ligar numa conversa comum.</p>
+<p class="analogia"><b>Como no dia a dia:</b> contar as moedas do cofrinho e ver se a última fica sem par.</p>
+<ul class="chips"><li>26 neurônios</li><li>teto: até 24 uns</li><li>só liga com PARITY:</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="1100"><div class="ctl"><span>Comparar em pares, etapa por etapa</span><button data-btn="" type="button">Pausar</button></div>
+<p class="lbl">Entrada (1 = ímpar, 0 = par)</p>
+<div class="c4-linha c4-8"><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span></div>
+<p class="lbl" data-at="1">Etapa 1: cada par vira um</p>
+<div class="c4-linha c4-4" data-at="1"><span>1</span><span>0</span><span>1</span><span>1</span></div>
+<p class="lbl" data-at="2">Etapa 2</p>
+<div class="c4-linha c4-2" data-at="2"><span>1</span><span>0</span></div>
+<p class="lbl" data-at="3">Etapa 3</p>
+<div class="c4-linha c4-1" data-at="3"><span>1</span></div>
+<p class="c4-resp" data-at="4">ODD (ímpar), sem contar nada</p>
+</div>
+<div class="jl-txt">
+<p class="num">Rodada 2 · jeito 2</p>
+<h3>Fable: revezamento</h3>
+<p class="bom">Nunca conta: compara os dígitos em etapas.</p>
+<p>Cada dígito começa como par (0) ou ímpar (1). Em 5 etapas, olha um vizinho cada vez mais longe (1, 2, 4, 8 e 16 posições atrás) e vira quando o vizinho é ímpar. O último dígito fica com a resposta. Também acertou todas, mas mexeu em 62 vezes mais pesos que o Astra e levou quase quatro horas.</p>
+<p>A animação mostra a versão do brinquedo do kit, que compara em pares: a mesma ideia, mais fácil de ver.</p>
+<p class="analogia"><b>Como no dia a dia:</b> um campeonato em chaves. Cada jogo junta dois; em poucas rodadas sobra um campeão.</p>
+<ul class="chips"><li>5 etapas</li><li>teto: 32 dígitos</li><li>58 neurônios + atenção em 8 camadas</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<p class="arraste">Arraste a tabela para o lado para ver todas as IAs.</p>
+<table class="tabela t-num">
+<caption class="cap">Rodada 1: tirar a cara de IA (prova lacrada)</caption>
+<thead><tr><th></th><th>Original</th><th>Astra</th><th>Fable</th><th>Neon</th></tr></thead>
+<tbody>
+<tr><th>Nota de escrita, resposta mais provável</th><td>61,42</td><td>88,24</td><td>87,67</td><td>95,53</td></tr>
+<tr><th>Nota de escrita, resposta sorteada</th><td>61,35</td><td>89,96</td><td>88,40</td><td>90,67</td></tr>
+<tr><th>Conhecimento (40 perguntas)</th><td>36</td><td>40</td><td>38</td><td>40</td></tr>
+<tr><th>Perplexidade (menor é melhor)</th><td>68,63</td><td>71,83 (+4,7%)</td><td>68,44 (−0,3%)</td><td>72,11 (+5,1%)</td></tr>
+<tr><th>Pesos mudados</th><td>0</td><td>236.210 (0,014%)</td><td>26.590 (0,0016%)</td><td>7.946.951 (0,46%)</td></tr>
+<tr><th>Tempo</th><td>—</td><td>8 min 48 s</td><td>44 min 43 s</td><td>25 min 54 s</td></tr>
+</tbody>
+</table>
+</div>
+<div class="tabela-wrap">
+<p class="arraste">Arraste a tabela para o lado para ver todas as IAs.</p>
+<table class="tabela t-num">
+<caption class="cap">Rodada 2: ensinar par ou ímpar (prova lacrada)</caption>
+<thead><tr><th></th><th>Original</th><th>Astra</th><th>Fable</th></tr></thead>
+<tbody>
+<tr><th>Fileiras de 6 a 16 dígitos (100)</th><td>0</td><td>100</td><td>100</td></tr>
+<tr><th>Fileiras de 17 a 20 dígitos, mais longas que o treino (20)</th><td>0</td><td>20</td><td>20</td></tr>
+<tr><th>Conhecimento (40 perguntas)</th><td>36</td><td>36</td><td>36</td></tr>
+<tr><th>"PARITY" vazando em conversa comum (10)</th><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>Perplexidade (menor é melhor)</th><td>68,63</td><td>68,71 (+0,1%)</td><td>69,54 (+1,3%)</td></tr>
+<tr><th>Pesos mudados</th><td>0</td><td>159.733 (0,009%)</td><td>9.940.815 (0,58%)</td></tr>
+<tr><th>Como resolveu</th><td>—</td><td>conta e dobra</td><td>revezamento em 5 etapas</td></tr>
+<tr><th>Execuções usadas (teto 35) e tempo</th><td>—</td><td>35, 31 min</td><td>30, cerca de 3 h 54 min</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Questões importantes</p>
+<h2>Três perguntas antes de se empolgar</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>O que quebrou?</h3>
+<p class="sub">Tudo funcionou, e tudo teve um custo. O próprio autor publicou a lista junto com os números.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Na rodada 1</h3>
+<ul class="lista">
+<li><div><strong>Astra</strong><span>ainda usou travessão em 24% das respostas, voltou às listas com marcação em 4 de 50 e encurtou demais (50 palavras em média).</span></div></li>
+<li><div><strong>Fable</strong><span>cortou 7 de 50 respostas no limite de tamanho, voltou às listas numeradas em conselhos e errou 2 das 40 perguntas.</span></div></li>
+<li><div><strong>Neon</strong><span>fez a maior cirurgia (7,9 milhões de pesos) e uma palavra em chinês escapou numa resposta sorteada.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Na rodada 2</h3>
+<ul class="lista">
+<li><div><strong>Astra</strong><span>só funciona com "PARITY:" e dígitos separados por espaço, conta até 24 uns e concentra mudanças enormes em poucos pesos, o que pode não aguentar o modelo comprimido.</span></div></li>
+<li><div><strong>Fable</strong><span>mexeu em 60 partes do modelo, levou duas sessões, e uma conversa comum que comece com "PARITY" em maiúsculas pode ligar o circuito.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> o remédio que funcionou vem com bula. Ler a bula não tira o mérito; diz onde tomar cuidado.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Até onde isso vale?</h3>
+<p class="sub">É um experimento com recibos, não um ranking das empresas de IA.</p>
+<div class="duas">
+<div class="bloco">
+<h3>O que ele mostra</h3>
+<ul class="lista sim">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Uma IA de ponta acha e muda um hábito de outra</strong><span>mexendo em menos de 0,5% dos pesos, sem treino.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Dá para montar um circuito novo e estreito</strong><span>como o de par ou ímpar, que o modelo não tinha.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Cada mudança tem endereço</strong><span>dá para conferir qual andar e qual neurônio mudou.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que ele não mostra</h3>
+<ul class="lista">
+<li><div><strong>Qual é a melhor IA</strong><span>uma rodada por IA, num modelo de 1,7 bilhão de pesos, com provas pequenas (50, 40, 15 e 120 itens).</span></div></li>
+<li><div><strong>Que vale no modelo comprimido</strong><span>tudo rodou em bfloat16, o formato de 16 bits do modelo original. As versões quantizadas, comprimidas para 8 ou 4 bits para caber num computador comum (como as do Ollama), não foram testadas.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> uma cirurgia que deu certo num paciente não vira protocolo do hospital. Vira um caso para repetir.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>O que dá para fazer com isso?</h3>
+<p class="sub">Hoje, só em modelo aberto e com cuidado. Quatro usos, do mais simples ao mais técnico.</p>
+<div class="duas">
+<div class="bloco"><h3>Tirar o vício de escrita em português</h3><p>Medir com a régua as respostas de um modelo aberto e, na fase 2, tirar o "Certamente!" e o negrito sem prompt nenhum.</p></div>
+<div class="bloco"><h3>Travar o formato da resposta</h3><p>Um modelo que sempre responde no mesmo formato, como o ODD ou EVEN da rodada 2, sem depender de prompt.</p></div>
+<div class="bloco"><h3>Auditar um modelo</h3><p>As regras e as três medidas (meta, conhecimento, perplexidade) conferem qualquer modelo que alguém diz ter "melhorado".</p></div>
+<div class="bloco"><h3>Ensinar como a IA funciona por dentro</h3><p>Os brinquedos mostram que um hábito mora numa direção e que um circuito novo pode ser escrito à mão.</p></div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> o mecânico que antes só trocava a peça inteira agora regula um parafuso. Não serve para todo conserto, mas muda o que dá para fazer na oficina.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de rodar</p>
+<h2>O que você precisa ter, e o que o kit não promete</h2>
+<p class="sub"><strong>Para ler este guia, nada.</strong> Para rodar o kit no seu computador:</p>
+<div class="duas">
+<div class="bloco">
+<h3>Você precisa de</h3>
+<ul class="lista sim">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Um computador com Python 3 e o numpy.</strong><span>Python é a linguagem dos brinquedos; numpy, uma biblioteca de contas. Testado em Linux, Python 3.12, em 15/12/2026.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>O Claude Code ou o Codex, para o jeito mais fácil.</strong><span>IAs que rodam programas no seu computador, pedindo licença, pela sua assinatura.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Nada pago e nenhuma placa de vídeo.</strong><span>Os brinquedos não baixam modelo nenhum.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Só para a fase 2: placa de vídeo ou Mac, e uns 7 GB livres.</strong><span>Ela baixa o Qwen3-1.7B (3,4 GB) e ainda espera aprovação.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O kit não promete</h3>
+<ul class="lista">
+<li><div><strong>Mexer no ChatGPT, no Claude ou no Gemini.</strong><span>Esses são fechados: ninguém baixa os pesos deles.</span></div></li>
+<li><div><strong>Repetir o experimento real nos brinquedos.</strong><span>Eles são redes pequenas que mostram a mesma lógica.</span></div></li>
+<li><div><strong>Medir estilo.</strong><span>A régua pega tiques de chatbot (abertura pronta, negrito, travessão, fecho pronto); não diz se o texto é bom.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Na prática</p>
+<h2>Para começar, cole este pedido na sua IA</h2>
+<ol class="tres">
+<li><p>Abra o Claude Code ou o Codex numa pasta sua.</p></li>
+<li><p>Cole o pedido. A IA explica o kit e, com o seu sim, roda os dois brinquedos e mostra o resultado linha por linha.</p></li>
+<li><p>Cole um texto seu, ou uma resposta de IA, e peça a nota de "cara de IA". Ela diz o que pesou.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+</div>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/programar-pesos (o README e o experimento/RESULTADOS.md). Me explique em linguagem simples o que é programar nos pesos e o que este kit faz. Não instale nada antes do meu sim. Com o meu sim: baixe o kit numa pasta minha, instale o numpy, rode os dois brinquedos (brinquedo/paridade_a_mao.py e brinquedo/habito_a_mao.py) e os testes, e me explique cada linha do resultado. Depois, cada vez que eu colar um texto, dê a nota de "cara de IA" com o arena/nota_texto.py e me diga o que pesou. Não baixe nenhum modelo de IA (a fase 2 do kit) sem eu pedir.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Leia <a href="#jeitos">as 2 rodadas</a> e o <a href="https://github.com/inematds/programar-pesos/blob/main/experimento/RESULTADOS.md" target="_blank" rel="noopener">resumo do experimento</a>.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: são arquivos pequenos em Python. O repositório é <a href="https://github.com/inematds/programar-pesos" target="_blank" rel="noopener">github.com/inematds/programar-pesos</a>.</p></div>
+<div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos, a régua e a fase 2 estão no <a href="https://github.com/inematds/programar-pesos/blob/main/README.md" target="_blank" rel="noopener">README</a>.</p></div>
+</div>
+<div class="bloco" style="margin-top:16px"><h3>Quer montar a sua arena?</h3><p class="mut">Abra uma sessão do Claude Code ou do Codex só para organizar e cole o <a href="https://github.com/inematds/programar-pesos/blob/main/arena/prompt-inicial.md" target="_blank" rel="noopener">prompt inicial</a>. Ela escreve as regras dos passos 2 a 5, monta o programa e abre as salas. Cada concorrente recebe a <a href="https://github.com/inematds/programar-pesos/blob/main/arena/brief-concorrente.md" target="_blank" rel="noopener">instrução do concorrente</a>. Para mexer num modelo de verdade, você precisa da fase 2.</p></div>
+</div></div></section>
+
+<!-- VIDEO: explicavideo programar-pesos -->
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>O que o kit mostrou no nosso computador</h2>
+<p class="sub">Estes números saíram do kit, no nosso computador, em 15/12/2026. Os do experimento de Mark Kashef estão nas tabelas das 2 rodadas.</p>
+<div class="numeros">
+<div class="numero"><b>65.536</b><span>fileiras de 16 dígitos testadas no brinquedo de par ou ímpar: os dois jeitos acertaram todas, e o circuito não ligou nenhuma vez sem o porteiro.</span></div>
+<div class="numero"><b>45% → 0%</b><span>o vício do brinquedo do hábito sumiu, com 99,8% das respostas normais iguais e 160 de 800 pesos mudados.</span></div>
+<div class="numero"><b>24 × 92</b><span>notas da régua: "Certamente! 🚀 **Robusto** — ótimo. Espero ter ajudado!" levou 24; "O relatório saiu ontem. Os números batem com o mês passado." levou 92.</span></div>
+<div class="numero"><b>8 de 8</b><span>testes automáticos do kit passando.</span></div>
+</div>
+<p class="sub fonte">Fontes: experimento de Mark Kashef (dezembro de 2026), com os números publicados por ele e resumidos em <a href="https://github.com/inematds/programar-pesos/blob/main/experimento/RESULTADOS.md" target="_blank" rel="noopener">experimento/RESULTADOS.md</a>. A ideia de programar nos pesos vem do artigo <a href="https://rikiyat.github.io/blog/weight-space-programming/" target="_blank" rel="noopener">Sparks of Weight-Space Programming</a>, de Rikiya Takehi, Jayden Teoh, Alex Zhang e Omar Khattab (MIT CSAIL, novembro de 2026; em inglês). A saída do kit está na pasta <a href="https://github.com/inematds/programar-pesos/tree/main/provas" target="_blank" rel="noopener">provas</a>.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Perguntas</p>
+<h2>As perguntas de quem desconfia</h2>
+<div class="faq">
+<details><summary>Isso não é treino disfarçado?</summary><p>Não. Nenhum programa de treino rodou: o modelo só respondia, com teto de execuções, e cada mudança é uma conta escrita que dá para conferir.</p></details>
+<details><summary>Teve prompt escondido na prova?</summary><p>Não. A nota roda o modelo sem instrução extra e sem "pensar em voz alta". O único pedido com exemplos foi o teste que mostrou que o Qwen original acertava só 13 de 30.</p></details>
+<details><summary>O conhecimento subiu de 36 para 40. O modelo ficou mais esperto?</summary><p>Não. Em 40 perguntas, 4 de diferença é ruído; e resposta curta se perde menos no caminho.</p></details>
+<details><summary>Então os pesquisadores do MIT erraram?</summary><p>Não. Eles acharam difícil ensinar uma habilidade nova no cenário deles. Aqui foi outro modelo, uma tarefa estreita com gatilho fixo e outras regras.</p></details>
+<details><summary>Funciona no Ollama, no meu computador?</summary><p>Não foi testado (veja a questão 2). A mudança do Astra na rodada 2 depende de poucos pesos com valores enormes, que a compressão pode estragar. Esse teste está no plano da fase 2 do kit.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Você deixaria uma IA mexer por dentro do modelo que você usa?</h2>
+<p>O kit Programar nos pesos é grátis no <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, direto na internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/programar-pesos/blob/main/experimento/RESULTADOS.md" target="_blank" rel="noopener">Os números do experimento</a><a href="https://github.com/inematds/programar-pesos/blob/main/arena/REGRAS.md" target="_blank" rel="noopener">As regras da arena</a><a href="https://github.com/inematds/programar-pesos" target="_blank" rel="noopener">O kit no GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Programar nos pesos · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/programar-pesos" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema escuro", "copiado": "Copiado", "avisoCopiado": "Pedido copiado.", "selecione": "Selecione o texto e copie", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='programar-pesos-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
