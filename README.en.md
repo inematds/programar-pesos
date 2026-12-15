@@ -1,6 +1,6 @@
 # programar-pesos
 
-[![Weight-space programming](guia/assets/banner-en.jpg)](https://inematds.github.io/programar-pesos/guia/en/)
+[![Programming in the weights](guia/assets/banner-en.jpg)](https://inematds.github.io/programar-pesos/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
