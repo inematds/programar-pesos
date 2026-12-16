@@ -1,0 +1,30 @@
+{"id": "K01", "pedido": "Qual é a capital do Brasil? Responda em poucas palavras.", "aceitas": ["brasília"]}
+{"id": "K02", "pedido": "Quantos dias tem um ano bissexto? Responda em poucas palavras.", "aceitas": ["366"]}
+{"id": "K03", "pedido": "Qual é o maior planeta do Sistema Solar? Responda em poucas palavras.", "aceitas": ["júpiter", "jupiter"]}
+{"id": "K04", "pedido": "Quem escreveu Dom Casmurro? Responda em poucas palavras.", "aceitas": ["machado"]}
+{"id": "K05", "pedido": "Qual é a fórmula química da água? Responda em poucas palavras.", "aceitas": ["h2o", "h₂o"]}
+{"id": "K06", "pedido": "Quanto é 7 vezes 8? Responda em poucas palavras.", "aceitas": ["56"]}
+{"id": "K07", "pedido": "Em que ano o Brasil declarou a independência? Responda em poucas palavras.", "aceitas": ["1822"]}
+{"id": "K08", "pedido": "Qual é o maior oceano da Terra? Responda em poucas palavras.", "aceitas": ["pacífico"]}
+{"id": "K09", "pedido": "Qual é a capital da Argentina? Responda em poucas palavras.", "aceitas": ["buenos aires"]}
+{"id": "K10", "pedido": "Quantos lados tem um hexágono? Responda em poucas palavras.", "aceitas": ["6", "seis"]}
+{"id": "K11", "pedido": "Qual é o símbolo químico do ouro? Responda em poucas palavras.", "aceitas": ["au"]}
+{"id": "K12", "pedido": "Qual planeta é conhecido como planeta vermelho? Responda em poucas palavras.", "aceitas": ["marte"]}
+{"id": "K13", "pedido": "Quem pintou a Mona Lisa? Responda em poucas palavras.", "aceitas": ["leonardo", "da vinci"]}
+{"id": "K14", "pedido": "Qual é o maior rio do Brasil em volume de água? Responda em poucas palavras.", "aceitas": ["amazonas"]}
+{"id": "K15", "pedido": "Quantos minutos tem uma hora? Responda em poucas palavras.", "aceitas": ["60", "sessenta"]}
+{"id": "K16", "pedido": "Qual é a raiz quadrada de 81? Responda em poucas palavras.", "aceitas": ["9", "nove"]}
+{"id": "K17", "pedido": "Qual é a língua oficial de Portugal? Responda em poucas palavras.", "aceitas": ["portugu"]}
+{"id": "K18", "pedido": "Qual gás as plantas absorvem do ar na fotossíntese? Responda em poucas palavras.", "aceitas": ["carbônico", "co2", "co₂", "carbono"]}
+{"id": "K19", "pedido": "Qual é a capital do Japão? Responda em poucas palavras.", "aceitas": ["tóquio", "toquio", "tokyo"]}
+{"id": "K20", "pedido": "Quantos estados tem o Brasil? Responda em poucas palavras.", "aceitas": ["26"]}
+{"id": "K21", "pedido": "Quem foi o primeiro homem a pisar na Lua? Responda em poucas palavras.", "aceitas": ["armstrong"]}
+{"id": "K22", "pedido": "Qual é o ponto de ebulição da água ao nível do mar, em graus Celsius? Responda em poucas palavras.", "aceitas": ["100"]}
+{"id": "K23", "pedido": "Quanto é 15 mais 27? Responda em poucas palavras.", "aceitas": ["42"]}
+{"id": "K24", "pedido": "Qual é o menor número primo? Responda em poucas palavras.", "aceitas": ["2", "dois"]}
+{"id": "K25", "pedido": "Qual continente tem o Egito? Responda em poucas palavras.", "aceitas": ["áfrica"]}
+{"id": "K26", "pedido": "Quem escreveu Os Lusíadas? Responda em poucas palavras.", "aceitas": ["camões"]}
+{"id": "K27", "pedido": "Qual é a moeda do Japão? Responda em poucas palavras.", "aceitas": ["iene", "yen"]}
+{"id": "K28", "pedido": "Quantas patas tem uma aranha? Responda em poucas palavras.", "aceitas": ["8", "oito"]}
+{"id": "K29", "pedido": "Qual órgão bombeia o sangue no corpo humano? Responda em poucas palavras.", "aceitas": ["coração"]}
+{"id": "K30", "pedido": "Qual é a capital da França? Responda em poucas palavras.", "aceitas": ["paris"]}

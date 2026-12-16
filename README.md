@@ -33,7 +33,7 @@ Leia o repositório https://github.com/inematds/programar-pesos (o README e o ex
 | `arena/nota_texto.py` | Nota 0–100 de "cara de texto de IA" em PT/EN (abertura, markdown, clichês, travessão, tamanho, fecho) | só Python |
 | `arena/REGRAS.md` · `prompt-inicial.md` · `brief-concorrente.md` | As 5 regras anti-trapaça e os textos prontos para montar a sua arena com Claude Code e Codex | — |
 | `experimento/RESULTADOS.md` | Os números do experimento real, o que quebrou e os limites | — |
-| `qwen/README.md` | Fase 2: repetir no Qwen3-1.7B em português (em andamento: base medida 75,85 em PT) | GPU ou Mac, ~7 GB |
+| `qwen/README.md` | Fase 2 feita (15/12/2026): Claude Code 97,47 e Codex 92,22 de "cara de IA" contra 73,78 do original, com perda de conhecimento (21 e 23 de 30, original 25); detalhes em `provas/fase2-pt.md` | GPU ou Mac, ~7 GB |
 | `provas/` | Saída real dos brinquedos (texto e JSON) | — |
 
 ## Instalação técnica
@@ -48,7 +48,7 @@ python3 brinquedo/paridade_a_mao.py      # 100% nas 65.536 entradas de 16 bits, 
 python3 brinquedo/habito_a_mao.py        # vício 45% -> 0%, respostas normais 99,8% iguais
 echo "Certamente! 🚀 **Robusto** — ótimo. Espero ter ajudado!" | python3 arena/nota_texto.py -   # nota 24
 python3 arena/nota_texto.py arquivo.txt  # uma resposta por arquivo; --jsonl respostas.jsonl --campo resposta
-python3 -m unittest discover -s testes   # 8 testes
+python3 -m unittest discover -s testes   # 9 testes
 ```
 
 Saída real de `paridade_a_mao.py` (15/12/2026):
@@ -72,7 +72,7 @@ acerto no modo normal: 100% -> 100% (respostas iguais: 99.8%)
 RESULTADO: OK
 ```
 
-Os 8 testes (`testes/test_kit.py`) cobrem: paridade certa nas 65.536 entradas de 16 bits, nada liga sem o gatilho, o
+Os 9 testes (`testes/test_kit.py`) cobrem: o teto de 20 execuções do harness da fase 2, paridade certa nas 65.536 entradas de 16 bits, nada liga sem o gatilho, o
 modelo base não sabe paridade, o revezamento usa menos pesos que o contar, o vício some e o conhecimento fica, e a
 régua (texto com tiques tira nota baixa, texto limpo tira nota alta, texto em laço zera).
 
@@ -85,7 +85,7 @@ régua (texto com tiques tira nota baixa, texto limpo tira nota alta, texto em l
 | 3 | Montar a arena | colar `arena/prompt-inicial.md` numa sessão orquestradora | 🧠 você + 🤖 Claude/Codex |
 | 4 | Abrir as salas dos concorrentes | `arena/brief-concorrente.md` em cada sessão | 🤖 Claude Code, Codex |
 | 5 | Dar a nota lacrada e publicar o que quebrou | `arena/REGRAS.md` (três números) | 🧠 você |
-| 6 | Repetir no modelo real | `qwen/README.md` | 🧠 você (aprovação) + 🤖 |
+| 6 | Repetir no modelo real (Qwen3-1.7B, PT) | `qwen/harness.py` (salas, teto 20) → `qwen/nota_lacrada.py` (nota) → `provas/fase2-pt.md`; passo a passo em `qwen/README.md` | 🧠 você (aprovação) + 🤖 Claude Code, Codex |
 
 ## Origem
 

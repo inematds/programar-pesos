@@ -29,7 +29,7 @@ Lee el repositorio https://github.com/inematds/programar-pesos (el README y expe
 | `arena/nota_texto.py` | Puntúa de 0–100 cuánto parece escrito por IA un texto en PT/EN (inicio, markdown, clichés, raya, longitud, cierre) | solo Python |
 | `arena/REGRAS.md` (en portugués) · `prompt-inicial.md` (en portugués) · `brief-concorrente.md` (en portugués) | Las 5 reglas contra las trampas y los textos listos para organizar tu propia competición con Claude Code y Codex | — |
 | `experimento/RESULTADOS.md` (en portugués) | Las cifras del experimento real, qué falló y cuáles fueron los límites | — |
-| `qwen/README.md` (en portugués) | Fase 2. Repetir el experimento en portugués con Qwen3-1.7B (en marcha: base medida 75,85 en PT) | GPU o Mac, ~7 GB |
+| `qwen/README.md` (en portugués) | Fase 2. Repetir el experimento en portugués con Qwen3-1.7B (hecha el 15/12/2026: Claude Code 97,47 y Codex 92,22 de «tono de IA» frente a 73,78 del original, con algo de conocimiento perdido: 21 y 23 de 30, original 25; ver `provas/fase2-pt.md`) | GPU o Mac, ~7 GB |
 | `provas/` | Salida real de los ejemplos de juguete (texto y JSON) | — |
 
 ## Instalación técnica
@@ -43,7 +43,7 @@ python3 brinquedo/paridade_a_mao.py      # 100% en las 65.536 entradas de 16 bit
 python3 brinquedo/habito_a_mao.py        # hábito indeseado 45% -> 0%, respuestas normales 99,8% idénticas
 echo "Certamente! 🚀 **Robusto** — ótimo. Espero ter ajudado!" | python3 arena/nota_texto.py -   # puntuación 24
 python3 arena/nota_texto.py arquivo.txt  # una respuesta por archivo; --jsonl respostas.jsonl --campo resposta
-python3 -m unittest discover -s testes   # 8 pruebas
+python3 -m unittest discover -s testes   # 9 pruebas
 ```
 
 Salida real de `paridade_a_mao.py` (15/12/2026):
@@ -67,7 +67,7 @@ acerto no modo normal: 100% -> 100% (respostas iguais: 99.8%)
 RESULTADO: OK
 ```
 
-Las 8 pruebas (`testes/test_kit.py`) comprueban que la paridad sea correcta en las 65.536 entradas de 16 bits, que el circuito permanezca inactivo sin la señal de activación, que el modelo base sea incapaz de calcular la paridad, que el circuito por relevos use menos pesos que el de conteo y que el conocimiento se conserve al eliminar el hábito indeseado. También comprueban la puntuación de los textos. Un texto con tics obtiene una puntuación baja, uno sin tics obtiene una alta y uno que se repite en bucle obtiene cero.
+Las 9 pruebas (`testes/test_kit.py`) comprueban el límite de 20 ejecuciones del harness de la fase 2, que la paridad sea correcta en las 65.536 entradas de 16 bits, que el circuito permanezca inactivo sin la señal de activación, que el modelo base sea incapaz de calcular la paridad, que el circuito por relevos use menos pesos que el de conteo y que el conocimiento se conserve al eliminar el hábito indeseado. También comprueban la puntuación de los textos. Un texto con tics obtiene una puntuación baja, uno sin tics obtiene una alta y uno que se repite en bucle obtiene cero.
 
 ## El proceso, de principio a fin
 
@@ -78,7 +78,7 @@ Las 8 pruebas (`testes/test_kit.py`) comprueban que la paridad sea correcta en l
 | 3 | Organizar la competición | pegar `arena/prompt-inicial.md` en una sesión de coordinación | 🧠 tú + 🤖 Claude/Codex |
 | 4 | Abrir las sesiones de los participantes | `arena/brief-concorrente.md` en cada sesión | 🤖 Claude Code, Codex |
 | 5 | Dar la puntuación bajo sello y publicar qué falló | `arena/REGRAS.md` (tres números) | 🧠 tú |
-| 6 | Repetir con el modelo real | `qwen/README.md` | 🧠 tú (aprobación) + 🤖 |
+| 6 | Repetir con el modelo real (Qwen3-1.7B, PT) | `qwen/harness.py` (salas, límite 20) → `qwen/nota_lacrada.py` (nota) → `provas/fase2-pt.md`; pasos en `qwen/README.md` | 🧠 tú (aprobación) + 🤖 Claude Code, Codex |
 
 ## Origen
 

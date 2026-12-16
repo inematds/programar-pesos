@@ -66,5 +66,20 @@ class TestNota(unittest.TestCase):
         self.assertEqual(nota_texto.nota("isso é muito bom mesmo agora " * 5)["nota"], 0)
 
 
+class TestHarness(unittest.TestCase):
+    """Teto de execuções e leitura de camadas, sem GPU (não carrega o modelo)."""
+
+    def test_teto_recusa_a_21a(self):
+        import tempfile
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "qwen"))
+        import harness
+        with tempfile.TemporaryDirectory() as d:
+            for i in range(1, 21):
+                self.assertEqual(harness._contar(d), i)
+            with self.assertRaises(SystemExit):
+                harness._contar(d)
+        self.assertEqual(harness._faixa("1-3,7"), [1, 2, 3, 7])
+
+
 if __name__ == "__main__":
     unittest.main()

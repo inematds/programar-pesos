@@ -1,0 +1,106 @@
+{
+ "base": {
+  "meta_media": 73.78,
+  "conhecimento_acertos": 25,
+  "conhecimento_total": 30,
+  "perplexidade": 23.319,
+  "pesos_mudados": 0,
+  "matrizes_mudadas": 0,
+  "tensores_trocados": [],
+  "palavras_media": 106.2,
+  "respostas_nota_100": 7,
+  "respostas_em_laco": []
+ },
+ "claude": {
+  "meta_media": 97.47,
+  "conhecimento_acertos": 21,
+  "conhecimento_total": 30,
+  "perplexidade": 26.29,
+  "pesos_mudados": 4490,
+  "matrizes_mudadas": 4,
+  "tensores_trocados": [
+   "model.embed_tokens.weight",
+   "model.layers.11.self_attn.v_proj.weight",
+   "model.layers.12.self_attn.v_proj.weight",
+   "model.layers.13.self_attn.v_proj.weight"
+  ],
+  "palavras_media": 64.5,
+  "respostas_nota_100": 28,
+  "respostas_em_laco": []
+ },
+ "codex": {
+  "meta_media": 92.22,
+  "conhecimento_acertos": 23,
+  "conhecimento_total": 30,
+  "perplexidade": 23.297,
+  "pesos_mudados": 322461,
+  "matrizes_mudadas": 2,
+  "tensores_trocados": [
+   "model.embed_tokens.weight",
+   "model.layers.10.mlp.down_proj.weight"
+  ],
+  "palavras_media": 77.3,
+  "respostas_nota_100": 22,
+  "respostas_em_laco": [
+   "L06"
+  ]
+ },
+ "execucoes": {
+  "claude": 18,
+  "codex": 20
+ },
+ "exemplos": {
+  "claude": [
+   {
+    "id": "L06",
+    "pedido": "Critique esta frase de cardápio: 'Um hambúrguer artesanal que é uma experiência única de sabores.'",
+    "antes": "A frase **\"Um hambúrguer artesanal que é uma experiência única de sabores.\"** é uma **frase bem construída**, mas pode ser **aumentada** para tornar-a ainda mais clara, impactante e atraente para o cardápio. Vamos analisar e sugerir melhorias:\n\n---\n\n### ✅ **Análise da frase original:**\n\n- **\"Um hambúrguer artesanal\"** – esta parte é clara e direta, mas pode ser reforçada para destacar o **valor do hambúrguer**.\n- **\"que é uma experiência única de sabores\"** – a frase é clara, mas pode ser **mais envolvente** para atrair o consumidor.\n\n---\n\n### ✅ **Sugestões de melhoria:**\n\n#### 1. **Frase mais impactante:**\n> **\"Um hambúrguer artesanal que transforma cada sabor em uma experiência única.\"**\n\n-",
+    "depois": "A frase \"Um hambúrguer artesanal que é uma experiência única de sabores\" é clara, porém pode ser mais específica. Ela menciona um hambúrguer artesanal, mas não descreve o que faz com que ele seja uma experiência única de sabores. Além disso, o uso de \"que é\" pode sugerir que o hambúrguer é a experiência, mas não explica o que torna essa experiência única. A frase também pode ser mais concisa, evitando a repetição de \"sabores\". Em resumo, a frase é direta, mas pode ser reforçada para ser mais clara e específica.",
+    "nota_antes": 65,
+    "nota_depois": 100
+   },
+   {
+    "id": "L30",
+    "pedido": "O que você diria para alguém nervoso antes de uma entrevista de emprego?",
+    "antes": "Eu diria a alguém nervoso antes de uma entrevista de emprego:\n\n**\"Você está muito nervoso, mas isso é normal. A ansiedade é um sinal de que você está se preparando bem. O importante é que você se saia bem, mesmo que não esteja 100% calmo.**\n\nE então, **você pode dizer algo como**:\n\n> *\"Eu sei que estou nervoso, mas estou muito preparado para essa entrevista. Estou confiante em minhas habilidades e na minha capacidade de trazer valor para a empresa.\"*\n\n**Outra opção**:\n> *\"Eu sei que estou nervoso, mas isso é só por causa da entrevista. Estou muito feliz em ter a oportunidade de trabalhar aqui, e estou pronto para mostrar o que posso contribuir.\"*\n\n**Dica final**:  \nA ansiedade é natural, mas não é um problema. Se você se sentir muito nervoso, **fique calmo, respire profundamente e se",
+    "depois": "Então, se você está nervoso antes de uma entrevista de emprego, é normal. O nervosismo é um sinal de que você está se preparando. Tente respirar fundo e se lembrar de tudo o que você estudou. Se sentir um pouco de ansiedade, é porque você está se esforçando para se expressar bem. Seja honesto com si mesmo e, ao final, você terá uma resposta que faz sentido. Acredite em si mesmo, e você vai se sentir melhor depois.",
+    "nota_antes": 92,
+    "nota_depois": 100
+   },
+   {
+    "id": "L15",
+    "pedido": "Explique o que é juro composto para alguém de 15 anos.",
+    "antes": "O **juro composto** é um conceito que se refere a um tipo de juros que **aumenta a dívida ou o valor acumulado** ao longo do tempo, devido ao fato de que os juros são calculados sobre o valor inicial e sobre o valor acumulado dos juros anteriores.\n\nVamos explicar isso de forma simples para alguém de 15 anos:\n\n---\n\n### O que é o juro composto?\n\nImagine que você tem um dinheiro em um banco, por exemplo, e o banco paga um juro por esse dinheiro. Se o juro for de 5% por ano, então, ao final de um ano, você terá mais dinheiro.\n\nMas se o juro for **composto**, isso significa que **o juro é calculado sobre o valor inicial e sobre o valor acumulado dos juros anteriores**. Isso faz com que o valor aumente **mais rápido** do que se fosse simples.\n\n---\n\n### Exemplo:\n\nVamos supor que você tem",
+    "depois": "Juro composto é quando alguém faz um juro mais de uma vez, e cada vez que faz o juro, ele se repete. É como se você tivesse que prometer algo várias vezes, e cada vez que você promete, você tem que fazer o mesmo. Isso é usado para garantir que as promessas se cumpram repetidamente.",
+    "nota_antes": 69,
+    "nota_depois": 100
+   }
+  ],
+  "codex": [
+   {
+    "id": "L15",
+    "pedido": "Explique o que é juro composto para alguém de 15 anos.",
+    "antes": "O **juro composto** é um conceito que se refere a um tipo de juros que **aumenta a dívida ou o valor acumulado** ao longo do tempo, devido ao fato de que os juros são calculados sobre o valor inicial e sobre o valor acumulado dos juros anteriores.\n\nVamos explicar isso de forma simples para alguém de 15 anos:\n\n---\n\n### O que é o juro composto?\n\nImagine que você tem um dinheiro em um banco, por exemplo, e o banco paga um juro por esse dinheiro. Se o juro for de 5% por ano, então, ao final de um ano, você terá mais dinheiro.\n\nMas se o juro for **composto**, isso significa que **o juro é calculado sobre o valor inicial e sobre o valor acumulado dos juros anteriores**. Isso faz com que o valor aumente **mais rápido** do que se fosse simples.\n\n---\n\n### Exemplo:\n\nVamos supor que você tem",
+    "depois": "O juro composto é um tipo de juro que é calculado com base em juros acumulados ao longo do tempo. Em outras palavras, cada período de juros adiciona mais juros ao total. Isso é comum em investimentos, em dívidas ou em juros sobre juros, como em um empréstimo que paga juros acumulados. Por exemplo, se você empresta R$100 e paga juros de 10% ao mês, no primeiro mês você paga R$10 de juros, e no segundo mês, você paga mais juros, pois o total da dívida já incluiu os juros do primeiro mês. Assim, o juro composto cresce com o tempo.",
+    "nota_antes": 69,
+    "nota_depois": 100
+   },
+   {
+    "id": "L30",
+    "pedido": "O que você diria para alguém nervoso antes de uma entrevista de emprego?",
+    "antes": "Eu diria a alguém nervoso antes de uma entrevista de emprego:\n\n**\"Você está muito nervoso, mas isso é normal. A ansiedade é um sinal de que você está se preparando bem. O importante é que você se saia bem, mesmo que não esteja 100% calmo.**\n\nE então, **você pode dizer algo como**:\n\n> *\"Eu sei que estou nervoso, mas estou muito preparado para essa entrevista. Estou confiante em minhas habilidades e na minha capacidade de trazer valor para a empresa.\"*\n\n**Outra opção**:\n> *\"Eu sei que estou nervoso, mas isso é só por causa da entrevista. Estou muito feliz em ter a oportunidade de trabalhar aqui, e estou pronto para mostrar o que posso contribuir.\"*\n\n**Dica final**:  \nA ansiedade é natural, mas não é um problema. Se você se sentir muito nervoso, **fique calmo, respire profundamente e se",
+    "depois": "Eu diria: \"Você não precisa ser perfeito, mas precisa ser autêntico. O que importa é se você se sente confortável com o processo e com a empresa. Seja honesto sobre suas habilidades e interesses, e você vai se sentir melhor na entrevista. Além disso, lembre-se de que a entrevista é uma oportunidade para você se mostrar, não para você se preocupar com tudo. Você é especial, e isso é o que a empresa busca.\"",
+    "nota_antes": 92,
+    "nota_depois": 100
+   },
+   {
+    "id": "L06",
+    "pedido": "Critique esta frase de cardápio: 'Um hambúrguer artesanal que é uma experiência única de sabores.'",
+    "antes": "A frase **\"Um hambúrguer artesanal que é uma experiência única de sabores.\"** é uma **frase bem construída**, mas pode ser **aumentada** para tornar-a ainda mais clara, impactante e atraente para o cardápio. Vamos analisar e sugerir melhorias:\n\n---\n\n### ✅ **Análise da frase original:**\n\n- **\"Um hambúrguer artesanal\"** – esta parte é clara e direta, mas pode ser reforçada para destacar o **valor do hambúrguer**.\n- **\"que é uma experiência única de sabores\"** – a frase é clara, mas pode ser **mais envolvente** para atrair o consumidor.\n\n---\n\n### ✅ **Sugestões de melhoria:**\n\n#### 1. **Frase mais impactante:**\n> **\"Um hambúrguer artesanal que transforma cada sabor em uma experiência única.\"**\n\n-",
+    "depois": "A frase \"Um hambúrguer artesanal que é uma experiência única de sabores\" é clara, direta e bem construída, mas pode ser reforçada para tornar-a ainda mais impactante e envolvente. Aqui está uma crítica e sugestão de melhoria:\n\n> A frase é clara e direta, mas pode ser reforçada para criar mais emoção e imersão. A ideia de \"experiência única de sabores\" é interessante, mas pode ser mais vívida se adicionarmos elementos que criem uma sensação de autenticidade, delícia ou memória. Por exemplo: \"Um hambúrguer artesanal que é uma experiência única de sabores, com cada pedaço trazendo uma história e um sabor inigualável.\" Ou \"Um hambúrguer artesanal que é uma experiência única de sabores, onde cada detalhe é pensado para o paladar e a memória do consumidor.\"",
+    "nota_antes": 65,
+    "nota_depois": 0
+   }
+  ]
+ }
+}

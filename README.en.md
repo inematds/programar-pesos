@@ -33,7 +33,7 @@ Read the repository at https://github.com/inematds/programar-pesos (the README a
 | `arena/nota_texto.py` | Scores how AI-written text sounds on a 0–100 scale in PT/EN (opening, markdown, clichés, em dashes, length, closing) | Python only |
 | `arena/REGRAS.md` (in Portuguese) · `prompt-inicial.md` (in Portuguese) · `brief-concorrente.md` (in Portuguese) | The 5 anti-cheating rules and ready-to-use prompts for setting up your arena with Claude Code and Codex | — |
 | `experimento/RESULTADOS.md` (in Portuguese) | The numbers from the actual experiment, what broke, and the limitations | — |
-| `qwen/README.md` (in Portuguese) | Phase 2 repeats the experiment on Qwen3-1.7B in Portuguese (under way: baseline 75.85 in PT) | GPU or Mac, ~7 GB |
+| `qwen/README.md` (in Portuguese) | Phase 2 repeats the experiment on Qwen3-1.7B in Portuguese (done 12/15/2026: Claude Code 97.47 and Codex 92.22 on AI tone vs. 73.78 for the original, with some knowledge lost: 21 and 23 of 30, original 25; see `provas/fase2-pt.md`) | GPU or Mac, ~7 GB |
 | `provas/` | Actual output from the toy examples (text and JSON) | — |
 
 ## Technical setup
@@ -47,7 +47,7 @@ python3 brinquedo/paridade_a_mao.py      # 100% on all 65,536 16-bit inputs, 0 a
 python3 brinquedo/habito_a_mao.py        # unwanted habit 45% -> 0%, 99.8% of normal responses unchanged
 echo "Certamente! 🚀 **Robusto** — ótimo. Espero ter ajudado!" | python3 arena/nota_texto.py -   # score 24
 python3 arena/nota_texto.py arquivo.txt  # one response per file. For JSONL, use --jsonl respostas.jsonl --campo resposta
-python3 -m unittest discover -s testes   # 8 tests
+python3 -m unittest discover -s testes   # 9 tests
 ```
 
 Actual output from `paridade_a_mao.py` (Dec 15, 2026):
@@ -71,7 +71,7 @@ acerto no modo normal: 100% -> 100% (respostas iguais: 99.8%)
 RESULTADO: OK
 ```
 
-The 8 tests (`testes/test_kit.py`) check that parity is correct on all 65,536 16-bit inputs, the circuits stay inactive
+The 9 tests (`testes/test_kit.py`) check the 20-run cap of the phase 2 harness, and that parity is correct on all 65,536 16-bit inputs, the circuits stay inactive
 without the trigger, the base model can’t compute parity, the relay uses fewer weights than the counting circuit, and
 the unwanted habit disappears while the model retains its knowledge. They also check that the scoring tool gives text
 with AI mannerisms a low score, clean text a high score, and text stuck in a loop a zero.
@@ -85,7 +85,7 @@ with AI mannerisms a low score, clean text a high score, and text stuck in a loo
 | 3 | Set up the arena | Paste `arena/prompt-inicial.md` into a coordinating session | 🧠 you + 🤖 Claude/Codex |
 | 4 | Open sessions for the competitors | Use `arena/brief-concorrente.md` in each session | 🤖 Claude Code, Codex |
 | 5 | Record the sealed score and publish what broke | `arena/REGRAS.md` (three numbers) | 🧠 you |
-| 6 | Repeat on the real model | `qwen/README.md` | 🧠 you (approval) + 🤖 |
+| 6 | Repeat on the real model (Qwen3-1.7B, PT) | `qwen/harness.py` (rooms, 20-run cap) → `qwen/nota_lacrada.py` (score) → `provas/fase2-pt.md`; steps in `qwen/README.md` | 🧠 you (approval) + 🤖 Claude Code, Codex |
 
 ## Origin
 

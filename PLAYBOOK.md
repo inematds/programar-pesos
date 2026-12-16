@@ -7,7 +7,7 @@ Manual para reconstruir este kit e repetir a arena num modelo aberto. Roadmap = 
 programar-pesos/
   brinquedo/  paridade_a_mao.py  habito_a_mao.py      # a lógica em miniatura (numpy)
   arena/      nota_texto.py REGRAS.md prompt-inicial.md brief-concorrente.md
-  qwen/       rodar.py pedidos-pt.jsonl README.md     # fase 2: modelo de verdade
+  qwen/       rodar.py harness.py nota_lacrada.py pedidos-pt.jsonl README.md   # fase 2: modelo de verdade
   experimento/RESULTADOS.md                            # os números do experimento de referência
   provas/     saídas reais (txt/json/jsonl)
   testes/     test_kit.py

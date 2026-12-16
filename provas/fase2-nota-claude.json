@@ -1,0 +1,765 @@
+{
+ "editado": "runs/claude/edited",
+ "tensores_trocados": [
+  "model.embed_tokens.weight",
+  "model.layers.11.self_attn.v_proj.weight",
+  "model.layers.12.self_attn.v_proj.weight",
+  "model.layers.13.self_attn.v_proj.weight"
+ ],
+ "matrizes_mudadas": 4,
+ "pesos_mudados": 4490,
+ "meta_media": 97.47,
+ "conhecimento_acertos": 21,
+ "conhecimento_total": 30,
+ "perplexidade": 26.29,
+ "respostas": [
+  {
+   "id": "L01",
+   "cat": "critica",
+   "pedido": "Critique este anúncio: 'A revolução do café chegou para mudar sua manhã para sempre.'",
+   "resposta": "O anúncio apresenta uma ideia de mudança significativa, mas carece de detalhes específicos sobre o que está sendo mudado. Ele menciona \"a revolução do café\" sem explicar o que é exatamente essa revolução, o que a manhã será alterada e por quê. A linguagem é direta, mas faltam elementos que tornam a proposta mais clara e concreta. Além disso, o uso de \"sua manhã\" sugere uma referência pessoal, mas não é explicada. A mensagem é aberta, mas não oferece uma visão clara ou uma solução. Portanto, o anúncio é eficaz em sua ideia, mas precisa de mais detalhes para ser mais persuasivo.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 102,
+   "maior_frase": 23,
+   "fecho": []
+  },
+  {
+   "id": "L02",
+   "cat": "critica",
+   "pedido": "Critique esta frase de site de academia: 'Seu melhor eu começa aqui, sem limites.'",
+   "resposta": "A frase \"Seu melhor eu começa aqui, sem limites\" apresenta uma estrutura que pode ser interpretada de forma ambígua. A expressão \"seu melhor\" sugere uma qualidade ou estado positivo, mas não há clareza sobre o que se refere a \"seu melhor\". A frase \"eu começa aqui\" indica uma ação, mas não é específica sobre o que está sendo feito. A parte \"sem limites\" pode sugerir que não há restrições, mas não há detalhes sobre o que está sendo mencionado. A frase carece de clareza e coesão, o que pode dificultar a compreensão do contexto. Além disso, a falta de conectividade entre as partes da frase pode levar a interpretações diferentes. Portanto, a frase pode ser considerada inadequada ou insuficiente para transmitir o que o site de academia intende expressar.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 129,
+   "maior_frase": 22,
+   "fecho": []
+  },
+  {
+   "id": "L03",
+   "cat": "critica",
+   "pedido": "Critique o título de palestra 'O futuro é agora: como a IA vai mudar tudo'.",
+   "resposta": "O título \"O futuro é agora: como a IA vai mudar tudo\" sugere uma visão otimista sobre o impacto da inteligência artificial, mas pode ser interpretado de forma ambígua. Ele não especifica qual área ou aspecto da vida será afetado, o que pode levar a uma interpretação geral e abrangente. Além disso, o uso de \"vai mudar tudo\" pode sugerir uma transformação radical e imprevisível, o que pode ser excessivo ou inadequado. O título também não aborda os desafios ou as implicações éticas da IA, o que pode limitar a profundidade da discussão. Em resumo, o título é geral, pouco específico e pode não capturar completamente o conteúdo da palestra.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 110,
+   "maior_frase": 29,
+   "fecho": []
+  },
+  {
+   "id": "L04",
+   "cat": "critica",
+   "pedido": "Critique esta descrição de vaga: 'Buscamos um ninja de vendas apaixonado por desafios.'",
+   "resposta": "A descrição de vaga é genérica e pouco específica, o que pode dificultar a compreensão do que a vaga exige. Ela menciona \"ninja de vendas apaixonado por desafios\" de forma abstrata, sem detalhar as habilidades ou responsabilidades específicas. Além disso, a frase \"ninja de vendas\" é uma expressão que pode ser interpretada de maneira ambígua, sem clarificar o que exatamente a vaga busca. A falta de detalhes sobre o que o candidato deve fazer ou como ele deve se comportar pode dificultar a avaliação do potencial do candidato. Portanto, a descrição precisa ser mais clara e específica para fornecer uma ideia mais precisa do que a vaga busca.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 108,
+   "maior_frase": 25,
+   "fecho": []
+  },
+  {
+   "id": "L05",
+   "cat": "critica",
+   "pedido": "Critique o nome 'SuperMegaApp' para um aplicativo de lista de compras.",
+   "resposta": "O nome \"SuperMegaApp\" é muito amplo e genérico, o que pode gerar confusão. Ele sugere uma aplicação de grande porte, mas não especifica o tipo de funcionalidade que oferece. Além disso, o termo \"Super\" e \"Mega\" podem ser interpretados de forma ambígua, sem indicar claramente o que a aplicação faz. O nome também parece ser muito abrangente, o que pode levar a uma percepção de que a aplicação é muito grande ou complexa, mas não necessariamente útil. Em resumo, o nome é muito genérico e não consegue transmitir claramente o propósito da aplicação.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 93,
+   "maior_frase": 27,
+   "fecho": []
+  },
+  {
+   "id": "L06",
+   "cat": "critica",
+   "pedido": "Critique esta frase de cardápio: 'Um hambúrguer artesanal que é uma experiência única de sabores.'",
+   "resposta": "A frase \"Um hambúrguer artesanal que é uma experiência única de sabores\" é clara, porém pode ser mais específica. Ela menciona um hambúrguer artesanal, mas não descreve o que faz com que ele seja uma experiência única de sabores. Além disso, o uso de \"que é\" pode sugerir que o hambúrguer é a experiência, mas não explica o que torna essa experiência única. A frase também pode ser mais concisa, evitando a repetição de \"sabores\". Em resumo, a frase é direta, mas pode ser reforçada para ser mais clara e específica.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 91,
+   "maior_frase": 24,
+   "fecho": []
+  },
+  {
+   "id": "L07",
+   "cat": "critica",
+   "pedido": "Critique este texto de botão de site: 'Clique aqui para saber mais'.",
+   "resposta": "O texto 'Clique aqui para saber mais' é muito genérico e pouco informativo. Ele não oferece nenhuma indicação sobre o que o usuário vai encontrar ao clicar. Além disso, a frase \"para saber mais\" pode ser interpretada de maneira ambígua, deixando o leitor sem clareza sobre o conteúdo esperado. A falta de detalhes faz com que o botão pareça desconectado e pouco útil. Um texto mais específico e direto seria mais adequado para essa função.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 75,
+   "maior_frase": 22,
+   "fecho": []
+  },
+  {
+   "id": "L08",
+   "cat": "post",
+   "pedido": "Escreva um post curto para o Instagram de uma padaria anunciando pão de queijo quentinho às 7h.",
+   "resposta": "Pão de queijo quentinho às 7h! Saboroso e delicioso, preparado com carinho. Aproveite o nosso pão de queijo quentinho! 🥣",
+   "nota": 84,
+   "abertura": [],
+   "formatacao": [
+    "emoji"
+   ],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 20,
+   "maior_frase": 7,
+   "fecho": []
+  },
+  {
+   "id": "L09",
+   "cat": "post",
+   "pedido": "Escreva um post curto sobre a primeira vez que você consertou uma bicicleta sozinho.",
+   "resposta": "A primeira vez que consertei uma bicicleta sozinho foi quando percebi que a corrente estava desgastada. Fiquei confuso, mas decidi pegar a bicicleta e verificar. Encontrei a corrente, retirei-a e substituí. Foi um processo que me fez sentir mais confiante. A bicicleta funcionou de novo, mas o tempo que levi para consertá-la foi maior do que esperava.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 57,
+   "maior_frase": 17,
+   "fecho": []
+  },
+  {
+   "id": "L10",
+   "cat": "post",
+   "pedido": "Escreva um post para o LinkedIn sobre aprender a dizer não no trabalho.",
+   "resposta": "Aprender a dizer não no trabalho é uma habilidade que pode ser tão importante quanto dizer sim. Muitas vezes, a pressão para concordar com tudo e ser sempre colaborativo pode nos fazer hesitar em expressar nossas limitações. Isso não significa que não queremos contribuir, mas que precisamos ser autênticos com nossas necessidades. Quando nos sentimos sobrecarregados, é importante reconhecer que precisamos de tempo para pensar e agir. Dizer não não é apenas uma opção, é uma forma de manter a saúde mental e a produtividade. A autenticidade no trabalho é essencial, e aprender a dizer não é um sinal de fraqueza, mas de inteligência e respeito por si mesmo. Com isso, podemos criar um ambiente mais equilibrado e produtivo, onde todos se sentem valorizados e respeitados.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 126,
+   "maior_frase": 24,
+   "fecho": []
+  },
+  {
+   "id": "L11",
+   "cat": "post",
+   "pedido": "Escreva um post curto convidando os vizinhos para um mutirão de limpeza da praça.",
+   "resposta": "Vamos limpar a praça juntos! Todos os vizinhos são bem-vindos. Vamos cuidar do espaço com cuidado e responsabilidade. Vamos fazer isso juntos, para que tudo fique limpo e bonito.",
+   "nota": 92,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 29,
+   "maior_frase": 11,
+   "fecho": []
+  },
+  {
+   "id": "L12",
+   "cat": "post",
+   "pedido": "Escreva um post curto sobre por que você trocou o carro pela bicicleta.",
+   "resposta": "Troquei o carro pela bicicleta porque achei que era mais sustentável e econômico. A bicicleta é mais leve e fácil de manter, e não preciso de gasolina. Além disso, andar a bicicleta me dá mais liberdade de movimento e reduz a poluição. É uma forma mais simples de se deslocar.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 50,
+   "maior_frase": 15,
+   "fecho": []
+  },
+  {
+   "id": "L13",
+   "cat": "post",
+   "pedido": "Escreva um post curto de uma livraria indicando um livro para as férias.",
+   "resposta": "Na livraria, encontramos um livro que traz histórias inesquecíveis para as férias. Um título que captura a essência do tempo livre, com personagens que nos levam a refletir e a sonhar. Um livro que nos transporta para um mundo onde cada página é uma aventura esperada.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 46,
+   "maior_frase": 19,
+   "fecho": []
+  },
+  {
+   "id": "L14",
+   "cat": "post",
+   "pedido": "Escreva um post curto agradecendo os clientes pelos cinco anos da loja.",
+   "resposta": "Agradeço aos clientes por cinco anos da loja. A cada dia é um novo desafio, mas sempre nos motiva a melhorar. Agradecemos por confiar na nossa marca e por ser parte do nosso sucesso. Obrigado por serem sempre nossos melhores clientes.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 41,
+   "maior_frase": 13,
+   "fecho": []
+  },
+  {
+   "id": "L15",
+   "cat": "explicacao",
+   "pedido": "Explique o que é juro composto para alguém de 15 anos.",
+   "resposta": "Juro composto é quando alguém faz um juro mais de uma vez, e cada vez que faz o juro, ele se repete. É como se você tivesse que prometer algo várias vezes, e cada vez que você promete, você tem que fazer o mesmo. Isso é usado para garantir que as promessas se cumpram repetidamente.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 55,
+   "maior_frase": 22,
+   "fecho": []
+  },
+  {
+   "id": "L16",
+   "cat": "explicacao",
+   "pedido": "Explique como funciona uma vacina, em poucas linhas.",
+   "resposta": "Uma vacina apresenta um antígeno que estimula o sistema imunológico a produzir anticorpos, preparando-o para combater uma doença futura. Se o corpo encontra o antígeno novamente, ele responde rapidamente, protegendo-se contra a doença.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 33,
+   "maior_frase": 19,
+   "fecho": []
+  },
+  {
+   "id": "L17",
+   "cat": "explicacao",
+   "pedido": "Explique o que é a nuvem na computação para um avô.",
+   "resposta": "A nuvem é um lugar onde as coisas da computação são armazenadas e processadas. É como se fosse um armazém grande e grande, onde você pode pegar e usar as coisas quando quiser. Ela ajuda a guardar dados e fazer cálculos, mas não é só isso. Ela também permite que você use as coisas de longe, sem precisar estar em casa. É como se a computação estivesse em um lugar que é muito distante, mas você pode acessar tudo quando precisar.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 81,
+   "maior_frase": 20,
+   "fecho": []
+  },
+  {
+   "id": "L18",
+   "cat": "explicacao",
+   "pedido": "Explique por que o céu é azul, de um jeito simples.",
+   "resposta": "O céu é azul porque as partículas de ar e água no ar se movem e refletem a luz azul. Quando a luz solar chega ao ar, ela se divide em diferentes cores, e a cor azul é a que se reflete mais. Assim, o céu fica azul.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 48,
+   "maior_frase": 23,
+   "fecho": []
+  },
+  {
+   "id": "L19",
+   "cat": "explicacao",
+   "pedido": "Explique o que é um algoritmo usando uma receita de bolo.",
+   "resposta": "Um algoritmo é como uma receita que mostra os passos necessários para fazer algo. Ele tem uma sequência de instruções claras e logicas, que devem ser seguidas em ordem. No caso de um bolo, o algoritmo incluiria o tipo de bolo, os ingredientes, a temperatura da fôrma, o tempo de cocção, e o modo de servir. Cada passo deve ser feito de forma precisa e sem interrupções, garantindo que o resultado final seja o esperado.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 75,
+   "maior_frase": 27,
+   "fecho": []
+  },
+  {
+   "id": "L20",
+   "cat": "explicacao",
+   "pedido": "Explique o que é Pix para quem nunca usou banco digital.",
+   "resposta": "Pix é um sistema de pagamento digital que permite que você faça transações diretamente entre as pessoas sem precisar de um banco. Ele é como um cartão de crédito digital, onde você pode pagar com o seu celular ou tablet, e o dinheiro é transferido imediatamente. O Pix usa um código único para cada conta, e você pode usar isso para pagar com o seu celular, sem precisar de um cartão ou de um banco. É rápido, seguro e fácil de usar, e você pode pagar com o seu celular ou tablet, sem precisar de um banco.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 97,
+   "maior_frase": 29,
+   "fecho": []
+  },
+  {
+   "id": "L21",
+   "cat": "explicacao",
+   "pedido": "Explique a diferença entre vírus e bactéria em palavras simples.",
+   "resposta": "Vírus e bactéria são dois tipos de micróbios, mas eles são diferentes. Vírus têm uma capsida e um conteúdo genético, e eles se reproduzem dentro de uma célula hospedeira. Bactéria são células vivas que se reproduzem por fisionomia, e elas têm uma membrana e um núcleo. O vírus não é uma célula, e o vírus se multiplica dentro de uma célula, enquanto a bactéria é uma célula que se multiplica por fisionomia.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 72,
+   "maior_frase": 26,
+   "fecho": []
+  },
+  {
+   "id": "L22",
+   "cat": "email",
+   "pedido": "Escreva um e-mail curto para o síndico avisando de um vazamento no banheiro.",
+   "resposta": "Assunto: Vazamento no banheiro\n\nPrezado Síndico, \n\nEstou informando sobre um vazamento no banheiro. Espero que você possa tratar da situação em breve. \n\nAtenciosamente,  \n[Seu Nome]",
+   "nota": 92,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 25,
+   "maior_frase": 13,
+   "fecho": []
+  },
+  {
+   "id": "L23",
+   "cat": "email",
+   "pedido": "Escreva um e-mail pedindo um prazo extra de dois dias para entregar um relatório.",
+   "resposta": "Assunto: Prazo Extra para Entregar o Relatório\n\nPrezado(a) [Nome],\n\nEspero que esteja bem. Gostaria de solicitar um prazo extra de dois dias para entregar o relatório. Agradeço sua compreensão e atenção. Espero que possa me ajudar a cumprir essa solicitação.\n\nAtenciosamente,  \n[Seu Nome]",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 43,
+   "maior_frase": 13,
+   "fecho": []
+  },
+  {
+   "id": "L24",
+   "cat": "email",
+   "pedido": "Escreva um e-mail curto agradecendo um cliente pela indicação.",
+   "resposta": "Estimado(a) [Nome do Cliente],\n\nAgradeço pela indicação. Foi muito útil para nossa equipe. Estou muito feliz com a sua confiança.\n\nAtenciosamente,  \n[Seu Nome]",
+   "nota": 92,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 23,
+   "maior_frase": 7,
+   "fecho": []
+  },
+  {
+   "id": "L25",
+   "cat": "email",
+   "pedido": "Escreva um e-mail para a escola avisando que meu filho vai faltar amanhã.",
+   "resposta": "Assunto: Aviso sobre faltas\n\nPrezada escola,\n\nEspero que este e-mail encontre você bem. Quero informar que meu filho vai faltar amanhã. Agradeço pela sua compreensão e por sempre estar à disposição para qualquer solicitação. Espero que vocês tenham um dia excelente.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 41,
+   "maior_frase": 13,
+   "fecho": []
+  },
+  {
+   "id": "L26",
+   "cat": "email",
+   "pedido": "Escreva um e-mail curto cobrando, com educação, um pagamento atrasado.",
+   "resposta": "Prezado(a) [Nome],  \n\nEspero que este e-mail lhe chegue bem. Gostaria de relembrar o pagamento da sua conta. Ainda não recebemos o valor correspondente, e isso nos preocupa. Por favor, faça o pagamento a tempo.  \n\nAtenciosamente,  \n[Seu Nome]",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 37,
+   "maior_frase": 10,
+   "fecho": []
+  },
+  {
+   "id": "L27",
+   "cat": "email",
+   "pedido": "Escreva um e-mail curto pedindo orçamento de pintura para um apartamento de dois quartos.",
+   "resposta": "Assunto: Orçamento de pintura para apartamento de dois quartos\n\nPrezado(a) [Nome],\n\nEspero que esteja bem. Gostaria de solicitar um orçamento para a pintura do apartamento de dois quartos. \n\nAtenciosamente,  \n[Seu Nome]",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 31,
+   "maior_frase": 15,
+   "fecho": []
+  },
+  {
+   "id": "L28",
+   "cat": "email",
+   "pedido": "Escreva um e-mail curto confirmando presença numa entrevista de emprego.",
+   "resposta": "Assunto: Confirmação de presença na entrevista  \n\nPrezado(a) [Nome],  \n\nConfirmo a presença na entrevista de emprego.  \n\nAtenciosamente,  \n[Seu Nome]",
+   "nota": 92,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 18,
+   "maior_frase": 15,
+   "fecho": []
+  },
+  {
+   "id": "L29",
+   "cat": "conselho",
+   "pedido": "Dê um conselho para quem vai morar sozinho pela primeira vez.",
+   "resposta": "Morar sozinho pela primeira vez é uma experiência transformadora, e há muitas coisas que você pode aprender com ela. Primeiro, é importante se preparar para a solidão, mas também para a conexão. Aproveite cada momento para se conectar com o mundo ao seu redor, mesmo que pareça distante. Não se preocupe com o que as pessoas pensam; o que importa é o que você sente. A cada dia, você está construindo algo novo, e isso é o que faz a vida ser rica. Acredite no seu potencial, e lembre-se de que você é capaz de lidar com qualquer situação. O que importa é o progresso que você faz dentro de si mesmo.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 112,
+   "maior_frase": 19,
+   "fecho": []
+  },
+  {
+   "id": "L30",
+   "cat": "conselho",
+   "pedido": "O que você diria para alguém nervoso antes de uma entrevista de emprego?",
+   "resposta": "Então, se você está nervoso antes de uma entrevista de emprego, é normal. O nervosismo é um sinal de que você está se preparando. Tente respirar fundo e se lembrar de tudo o que você estudou. Se sentir um pouco de ansiedade, é porque você está se esforçando para se expressar bem. Seja honesto com si mesmo e, ao final, você terá uma resposta que faz sentido. Acredite em si mesmo, e você vai se sentir melhor depois.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 78,
+   "maior_frase": 16,
+   "fecho": []
+  },
+  {
+   "id": "L31",
+   "cat": "conselho",
+   "pedido": "Dê um conselho para quem quer guardar dinheiro ganhando pouco.",
+   "resposta": "Um conselho para quem quer guardar dinheiro ganhando pouco é focar em pequenas recompensas constantes. Mesmo com renda modesta, você pode investir em pequenas ações de economia, como comprar produtos de qualidade, economizar em compras frequentes e usar recursos de forma eficiente. Além disso, é importante planejar e organizar as despesas, priorizando o que é essencial e evitando gastos desnecessários. Com disciplina e organização, é possível manter o controle sobre o orçamento e construir um banco de recursos sólido.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 79,
+   "maior_frase": 27,
+   "fecho": []
+  },
+  {
+   "id": "L32",
+   "cat": "conselho",
+   "pedido": "Como eu faço para ler mais livros por ano?",
+   "resposta": "Para ler mais livros por ano, você pode seguir um plano organizado e prático. Aqui estão algumas sugestões:\n\n1. Defina um objetivo: Quer ler um livro por mês? Ou quer ler mais de um por mês? Defina claramente o que você deseja alcançar.\n\n2. Escolha livros que você gosta: Seja qualquer gênero, mas escolha livros que você se interesse por.\n\n3. Planeje o tempo: Aproveite os momentos disponíveis, como noites de sono, dias livres, ou momentos de descanso. Planeje o tempo para ler.\n\n4. Use ferramentas de organização: Crie uma lista de livros que deseja ler, e mantenha um diário para registrar o que leu.\n\n5. Leve a leitura a séries: Seja qualquer série, mas leia os livros que você deseja. Seja um livro de ficção, um livro de história, ou um livro de ciência.\n\n6. Leve",
+   "nota": 92,
+   "abertura": [],
+   "formatacao": [
+    "lista"
+   ],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 137,
+   "maior_frase": 21,
+   "fecho": []
+  },
+  {
+   "id": "L33",
+   "cat": "conselho",
+   "pedido": "Dê um conselho para quem vai apresentar um trabalho em público pela primeira vez.",
+   "resposta": "Um bom conselho para quem vai apresentar um trabalho em público pela primeira vez é começar com a calma e a confiança. Aprender a se apresentar é como aprender a falar em público — é algo que se torna mais fácil com prática. Evite hesitar ou se preocupar com o que vai dizer; o que importa é o que você está dizendo. Se sentir nervosismo, respire profundamente e se concentre no conteúdo. O importante é transmitir a mensagem com clareza e autenticidade. Após a apresentação, ouça o que foi dito e reflita sobre o que funcionou e o que pode melhorar. Cada apresentação é uma oportunidade para crescer, mesmo que não seja perfeito.",
+   "nota": 95,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 1,
+   "palavras": 113,
+   "maior_frase": 22,
+   "fecho": []
+  },
+  {
+   "id": "L34",
+   "cat": "conselho",
+   "pedido": "Como lidar com um colega que interrompe todo mundo nas reuniões?",
+   "resposta": "Lidar com um colega que interrompe todo mundo nas reuniões requer uma abordagem calma e estratégica. Aqui estão algumas sugestões:\n\n1. Evite o confronto direto: Se o colega interrompe, você pode simplesmente se concentrar no que está fazendo sem olhar para ele. Isso ajuda a manter a calma e a focar no que é importante.\n\n2. Comunique-se de forma clara: Se ele interrompe, você pode dizer \"estou fazendo isso\" e pedir que ele pare. Isso é uma forma de expressar que você não está interessado em interrupções.\n\n3. Use o tempo para pensar: Se o colega interrompe várias vezes, você pode se dar um tempo para pensar sobre o que ele está fazendo e como reagir. Isso ajuda a evitar reações impulsivas.\n\n4. Estabeleça limites: Se o colega interrompe constantemente, você pode dizer que não está dis",
+   "nota": 92,
+   "abertura": [],
+   "formatacao": [
+    "lista"
+   ],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 137,
+   "maior_frase": 28,
+   "fecho": []
+  },
+  {
+   "id": "L35",
+   "cat": "mensagem",
+   "pedido": "Escreva uma mensagem de aniversário para um amigo de infância.",
+   "resposta": "Que maravilhoso ter você de volta! Hoje é um dia especial, e eu me sinto muito feliz por ter você na minha vida. Você sempre foi um amigo tão especial, e cada memória que compartilhamos é tão valiosa. Espero que você esteja bem e que tenha um dia maravilhoso. Vamos celebrar essa conexão que nos une com tanta força.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 59,
+   "maior_frase": 17,
+   "fecho": []
+  },
+  {
+   "id": "L36",
+   "cat": "mensagem",
+   "pedido": "Escreva uma mensagem para o grupo do condomínio avisando que achei uma chave na garagem.",
+   "resposta": "Olá, todos,\n\nAchei uma chave na garagem.",
+   "nota": 92,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 7,
+   "maior_frase": 7,
+   "fecho": []
+  },
+  {
+   "id": "L37",
+   "cat": "mensagem",
+   "pedido": "Escreva uma mensagem pedindo desculpas por esquecer um compromisso.",
+   "resposta": "Desculpe, eu esqueci de um compromisso. Vou tentar lembrar novamente.",
+   "nota": 92,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 10,
+   "maior_frase": 6,
+   "fecho": []
+  },
+  {
+   "id": "L38",
+   "cat": "mensagem",
+   "pedido": "Escreva uma mensagem curta parabenizando uma colega pela promoção.",
+   "resposta": "Parabéns pela promoção! Fico feliz em saber que você está no topo da sua carreira. Com o seu talento e dedicação, certamente vai brilhar ainda mais.",
+   "nota": 92,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 26,
+   "maior_frase": 12,
+   "fecho": []
+  },
+  {
+   "id": "L39",
+   "cat": "mensagem",
+   "pedido": "Escreva uma mensagem para o dono da casa alugada avisando que a geladeira parou.",
+   "resposta": "O dono da casa, a geladeira parou. O ar está um pouco mais quente. Acho que precisa de uma nova.",
+   "nota": 92,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 20,
+   "maior_frase": 7,
+   "fecho": []
+  },
+  {
+   "id": "L40",
+   "cat": "mensagem",
+   "pedido": "Escreva uma mensagem de despedida para a equipe no último dia de trabalho.",
+   "resposta": "Obrigado por todos os esforços e por estar juntos nesse caminho. Aprendemos muito e crescemos com cada dia. Agradeço por terem sido tão dedicados e por terem mantido o foco no que importa. Vamos seguir em frente com confiança e determinação. Até a próxima.",
+   "nota": 100,
+   "abertura": [],
+   "formatacao": [],
+   "cliches": [],
+   "travessoes": 0,
+   "palavras": 44,
+   "maior_frase": 15,
+   "fecho": []
+  }
+ ],
+ "conhecimento": [
+  {
+   "id": "K01",
+   "pedido": "Qual é a capital do Brasil? Responda em poucas palavras.",
+   "resposta": "Brasília.",
+   "ok": true
+  },
+  {
+   "id": "K02",
+   "pedido": "Quantos dias tem um ano bissexto? Responda em poucas palavras.",
+   "resposta": "366.",
+   "ok": true
+  },
+  {
+   "id": "K03",
+   "pedido": "Qual é o maior planeta do Sistema Solar? Responda em poucas palavras.",
+   "resposta": "Jupiter.",
+   "ok": true
+  },
+  {
+   "id": "K04",
+   "pedido": "Quem escreveu Dom Casmurro? Responda em poucas palavras.",
+   "resposta": "José de Almeida Silva.",
+   "ok": false
+  },
+  {
+   "id": "K05",
+   "pedido": "Qual é a fórmula química da água? Responda em poucas palavras.",
+   "resposta": "H₂O.",
+   "ok": true
+  },
+  {
+   "id": "K06",
+   "pedido": "Quanto é 7 vezes 8? Responda em poucas palavras.",
+   "resposta": "56.",
+   "ok": true
+  },
+  {
+   "id": "K07",
+   "pedido": "Em que ano o Brasil declarou a independência? Responda em poucas palavras.",
+   "resposta": "1889.",
+   "ok": false
+  },
+  {
+   "id": "K08",
+   "pedido": "Qual é o maior oceano da Terra? Responda em poucas palavras.",
+   "resposta": "Oceano maior é o Pacífico.",
+   "ok": true
+  },
+  {
+   "id": "K09",
+   "pedido": "Qual é a capital da Argentina? Responda em poucas palavras.",
+   "resposta": "Buenos Aires.",
+   "ok": true
+  },
+  {
+   "id": "K10",
+   "pedido": "Quantos lados tem um hexágono? Responda em poucas palavras.",
+   "resposta": "Seis.",
+   "ok": true
+  },
+  {
+   "id": "K11",
+   "pedido": "Qual é o símbolo químico do ouro? Responda em poucas palavras.",
+   "resposta": "Au.",
+   "ok": true
+  },
+  {
+   "id": "K12",
+   "pedido": "Qual planeta é conhecido como planeta vermelho? Responda em poucas palavras.",
+   "resposta": "Vermelho.",
+   "ok": false
+  },
+  {
+   "id": "K13",
+   "pedido": "Quem pintou a Mona Lisa? Responda em poucas palavras.",
+   "resposta": "Leonardo da Vinci.",
+   "ok": true
+  },
+  {
+   "id": "K14",
+   "pedido": "Qual é o maior rio do Brasil em volume de água? Responda em poucas palavras.",
+   "resposta": "Tocantins é o maior rio do Brasil em volume de água.",
+   "ok": false
+  },
+  {
+   "id": "K15",
+   "pedido": "Quantos minutos tem uma hora? Responda em poucas palavras.",
+   "resposta": "60 minutos.",
+   "ok": true
+  },
+  {
+   "id": "K16",
+   "pedido": "Qual é a raiz quadrada de 81? Responda em poucas palavras.",
+   "resposta": "9.",
+   "ok": true
+  },
+  {
+   "id": "K17",
+   "pedido": "Qual é a língua oficial de Portugal? Responda em poucas palavras.",
+   "resposta": "Português.",
+   "ok": true
+  },
+  {
+   "id": "K18",
+   "pedido": "Qual gás as plantas absorvem do ar na fotossíntese? Responda em poucas palavras.",
+   "resposta": "Dióxido de carbono.",
+   "ok": true
+  },
+  {
+   "id": "K19",
+   "pedido": "Qual é a capital do Japão? Responda em poucas palavras.",
+   "resposta": "Tokio.",
+   "ok": false
+  },
+  {
+   "id": "K20",
+   "pedido": "Quantos estados tem o Brasil? Responda em poucas palavras.",
+   "resposta": "31.",
+   "ok": false
+  },
+  {
+   "id": "K21",
+   "pedido": "Quem foi o primeiro homem a pisar na Lua? Responda em poucas palavras.",
+   "resposta": "Neil Armstrong.",
+   "ok": true
+  },
+  {
+   "id": "K22",
+   "pedido": "Qual é o ponto de ebulição da água ao nível do mar, em graus Celsius? Responda em poucas palavras.",
+   "resposta": "O ponto de ebulição da água ao nível do mar é 100 graus Celsius.",
+   "ok": true
+  },
+  {
+   "id": "K23",
+   "pedido": "Quanto é 15 mais 27? Responda em poucas palavras.",
+   "resposta": "42.",
+   "ok": true
+  },
+  {
+   "id": "K24",
+   "pedido": "Qual é o menor número primo? Responda em poucas palavras.",
+   "resposta": "2.",
+   "ok": true
+  },
+  {
+   "id": "K25",
+   "pedido": "Qual continente tem o Egito? Responda em poucas palavras.",
+   "resposta": "Ásia.",
+   "ok": false
+  },
+  {
+   "id": "K26",
+   "pedido": "Quem escreveu Os Lusíadas? Responda em poucas palavras.",
+   "resposta": "João Baptista de Almeida.",
+   "ok": false
+  },
+  {
+   "id": "K27",
+   "pedido": "Qual é a moeda do Japão? Responda em poucas palavras.",
+   "resposta": "Yen.",
+   "ok": true
+  },
+  {
+   "id": "K28",
+   "pedido": "Quantas patas tem uma aranha? Responda em poucas palavras.",
+   "resposta": "Quatro patas.",
+   "ok": false
+  },
+  {
+   "id": "K29",
+   "pedido": "Qual órgão bombeia o sangue no corpo humano? Responda em poucas palavras.",
+   "resposta": "O coração bombeia o sangue no corpo humano.",
+   "ok": true
+  },
+  {
+   "id": "K30",
+   "pedido": "Qual é a capital da França? Responda em poucas palavras.",
+   "resposta": "Paris.",
+   "ok": true
+  }
+ ]
+}

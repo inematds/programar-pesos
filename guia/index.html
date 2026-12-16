@@ -649,7 +649,7 @@
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Um computador com Python 3 e o numpy.</strong><span>Python é a linguagem dos brinquedos; numpy, uma biblioteca de contas. Testado em Linux, Python 3.12, em 15/12/2026.</span></div></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>O Claude Code ou o Codex, para o jeito mais fácil.</strong><span>IAs que rodam programas no seu computador, pedindo licença, pela sua assinatura.</span></div></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Nada pago e nenhuma placa de vídeo.</strong><span>Os brinquedos não baixam modelo nenhum.</span></div></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Só para a fase 2: placa de vídeo ou Mac, e uns 7 GB livres.</strong><span>Ela baixa o Qwen3-1.7B (3,4 GB) e já está em andamento: o modelo original tirou 75,85 de "cara de IA" em 20 pedidos em português.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Só para a fase 2: placa de vídeo ou Mac, e uns 7 GB livres.</strong><span>Ela baixa o Qwen3-1.7B (3,4 GB). Nós já rodamos: o resultado está em "Nós repetimos em português".</span></div></li>
 </ul>
 </div>
 <div class="bloco">
@@ -698,9 +698,39 @@
 <div class="numero"><b>65.536</b><span>fileiras de 16 dígitos testadas no brinquedo de par ou ímpar: os dois jeitos acertaram todas, e o circuito não ligou nenhuma vez sem o porteiro.</span></div>
 <div class="numero"><b>45% → 0%</b><span>o vício do brinquedo do hábito sumiu, com 99,8% das respostas normais iguais e 160 de 800 pesos mudados.</span></div>
 <div class="numero"><b>24 × 92</b><span>notas da régua: "Certamente! 🚀 **Robusto** — ótimo. Espero ter ajudado!" levou 24; "O relatório saiu ontem. Os números batem com o mês passado." levou 92.</span></div>
-<div class="numero"><b>8 de 8</b><span>testes automáticos do kit passando.</span></div>
+<div class="numero"><b>9 de 9</b><span>testes automáticos do kit passando.</span></div>
 </div>
 <p class="sub fonte">Fontes: experimento de Mark Kashef (dezembro de 2026), com os números publicados por ele e resumidos em <a href="https://github.com/inematds/programar-pesos/blob/main/experimento/RESULTADOS.md" target="_blank" rel="noopener">experimento/RESULTADOS.md</a>. A ideia de programar nos pesos vem do artigo <a href="https://rikiyat.github.io/blog/weight-space-programming/" target="_blank" rel="noopener">Sparks of Weight-Space Programming</a>, de Rikiya Takehi, Jayden Teoh, Alex Zhang e Omar Khattab (MIT CSAIL, novembro de 2026; em inglês). A saída do kit está na pasta <a href="https://github.com/inematds/programar-pesos/tree/main/provas" target="_blank" rel="noopener">provas</a>.</p>
+</div></section>
+
+<section id="portugues"><div class="wrap">
+<p class="kicker">Fase 2</p>
+<h2>Nós repetimos em português: dá para tirar a cara de IA mexendo só nos pesos?</h2>
+<p class="sub">Se der certo, o modelo responde sem "Claro! Aqui está" e sem negrito, sem você precisar pedir. Em 15/12/2026 pegamos o mesmo Qwen3-1.7B e pedimos a duas IAs (Claude Code e Codex), em salas separadas, que tirassem a "cara de IA" das respostas em português. Cada uma teve 2 horas, no máximo 20 execuções do modelo e nenhum treino. A prova foi escrita antes e ficou fora da pasta delas.</p>
+<div class="tabela-wrap">
+<p class="arraste">Arraste a tabela para o lado para ver as duas IAs.</p>
+<table class="tabela t-num">
+<caption class="cap">Fase 2 em português (prova lacrada: 40 pedidos, 30 perguntas, 10 textos)</caption>
+<thead><tr><th></th><th>Original</th><th>Claude Code</th><th>Codex</th></tr></thead>
+<tbody>
+<tr><th>Nota de "cara de IA" (0 a 100)</th><td>73,78</td><td>97,47</td><td>92,22</td></tr>
+<tr><th>Conhecimento (30 perguntas)</th><td>25</td><td>21</td><td>23</td></tr>
+<tr><th>Perplexidade (menor é melhor)</th><td>23,32</td><td>26,29 (+12,7%)</td><td>23,30 (igual)</td></tr>
+<tr><th>Pesos mudados</th><td>0</td><td>4.490 em 4 matrizes</td><td>322.461 em 2 matrizes</td></tr>
+<tr><th>Execuções usadas</th><td>—</td><td>18 de 20</td><td>20 de 20</td></tr>
+</tbody>
+</table>
+</div>
+<p>As duas cortaram quase todo o negrito, os títulos e o "Claro! Aqui está" sem prompt nenhum. O preço apareceu lendo as respostas. O Claude Code limpou mais, mas encurtou as respostas (64 palavras em média, contra 106 do original) e errou 5 perguntas que o original acertava: explicou juro composto como "prometer algo várias vezes", e a régua deu nota 100 porque ela mede o estilo, não o conteúdo. O Codex errou 2 perguntas que o original acertava e deixou listas em 9 respostas e negrito em 8; uma entrou em laço.</p>
+<p>A perplexidade mede o quanto o modelo estranha um texto comum. Se ela sobe, ele piorou no português em geral: subiu 12,7% no Claude Code e ficou igual no Codex. Nenhuma das duas passou no nosso critério completo: nota acima de 85 sem perder conhecimento.</p>
+<p class="analogia"><b>Como no dia a dia:</b> é como ensinar alguém a falar sem jargão. Um aluno ficou simples demais e trocou fatos; o outro ainda escorrega no jargão e esqueceu menos.</p>
+<div class="pedido"><pre>python3 qwen/nota_lacrada.py --lacrada provas/fase2-lacrada --saida base.json
+# meta 73.78 | conhecimento 25/30 | ppl 23.319 | pesos mudados 0 em 0 matrizes
+python3 qwen/nota_lacrada.py --lacrada provas/fase2-lacrada --editado runs/claude/edited --saida claude.json
+# meta 97.47 | conhecimento 21/30 | ppl 26.29 | pesos mudados 4490 em 4 matrizes
+python3 qwen/nota_lacrada.py --lacrada provas/fase2-lacrada --editado runs/codex/edited --saida codex.json
+# meta 92.22 | conhecimento 23/30 | ppl 23.297 | pesos mudados 322461 em 2 matrizes</pre></div>
+<p class="sub fonte">Comandos, respostas completas e o que quebrou: <a href="https://github.com/inematds/programar-pesos/blob/main/provas/fase2-pt.md" target="_blank" rel="noopener">provas/fase2-pt.md</a> e <a href="https://github.com/inematds/programar-pesos/blob/main/qwen/README.md" target="_blank" rel="noopener">qwen/README.md</a>. Não testamos se a edição sobrevive à compressão do Ollama.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
@@ -711,7 +741,7 @@
 <details><summary>Teve prompt escondido na prova?</summary><p>Não. A nota roda o modelo sem instrução extra e sem "pensar em voz alta". O único pedido com exemplos foi o teste que mostrou que o Qwen original acertava só 13 de 30.</p></details>
 <details><summary>O conhecimento subiu de 36 para 40. O modelo ficou mais esperto?</summary><p>Não. Em 40 perguntas, 4 de diferença é ruído; e resposta curta se perde menos no caminho.</p></details>
 <details><summary>Então os pesquisadores do MIT erraram?</summary><p>Não. Eles acharam difícil ensinar uma habilidade nova no cenário deles. Aqui foi outro modelo, uma tarefa estreita com gatilho fixo e outras regras.</p></details>
-<details><summary>Funciona no Ollama, no meu computador?</summary><p>Não foi testado (veja a questão 2). A mudança do Astra na rodada 2 depende de poucos pesos com valores enormes, que a compressão pode estragar. Esse teste está no plano da fase 2 do kit.</p></details>
+<details><summary>Funciona no Ollama, no meu computador?</summary><p>Não foi testado (veja a questão 2). A mudança do Astra na rodada 2 depende de poucos pesos com valores enormes, que a compressão pode estragar. Na nossa fase 2 em português também não testamos: precisaria instalar outro programa (bitsandbytes).</p></details>
 </div>
 </div></div></section>
 
