@@ -343,7 +343,7 @@
 <div class="h-top">
 <h1>
 <span class="marcao"><span class="nm">Programming in the weights</span> <span class="esp">Mark Kashef’s experiment, explained</span></span><span class="vh">: </span>
-<span class="manchete"><span class="l">An AI opened another AI.</span> <span class="l">It changed just 0.01%.</span> <span class="l"><em>Try it on your PC.</em></span></span>
+<span class="manchete"><span class="l">An AI opened another AI.</span> <span class="l">It changed 0.01% of its weights.</span> <span class="l"><em>Try it on your PC.</em></span></span>
 </h1>
 <p class="lead">You keep rewriting the prompt to get the AI to stop saying “Certainly!” and using bold text. What if you could fix that inside the model? This project shows how a large AI can adjust a small, open AI model by editing its numbers directly, without training. In December 2026, Mark Kashef tried this with three AI models. The kit lets you see how it works on your own computer.</p>
 </div>
@@ -368,7 +368,7 @@
 
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">The goal</p>
-<p class="analogia" id="proposito" style="margin-top:0;margin-bottom:40px"><b>What this project does:</b> It shows how a large AI can open up a small AI model and fix one specific behavior, like a surgeon. <b>What it doesn't do:</b> Transfer knowledge from the large AI to the small one. That's called distillation, and <a href="#destilacao">you can see the difference just below</a>.</p>
+<p class="analogia" id="proposito" style="margin-top:0;margin-bottom:40px"><b>What this project does:</b> It shows how a large AI can open up a small AI model and fix one specific behavior, like a surgeon. For example, it can get the model to stop saying “Certainly!”. <b>What it doesn't do:</b> Transfer knowledge from the large AI to the small one. That's called distillation, and <a href="#destilacao">you can see the difference just below</a>.</p>
 <p class="kicker">In one sentence</p>
 <p class="frase"><strong>You'll learn how one AI reprograms another by changing just a few numbers without training, and you'll test the idea on your computer.</strong> This free kit includes four things:</p>
 <ul class="tres-j">
@@ -402,7 +402,7 @@
 <section id="destilacao"><div class="wrap"><div class="col">
 <p class="kicker">Two different approaches</p>
 <h2>Programming in the weights isn't distillation</h2>
-<p class="sub">In both cases, a large AI improves a small one. In <strong>distillation</strong>, the large AI is the teacher. It writes thousands of examples, and the small AI trains on them. With <strong>programming in the weights</strong>, the large AI is the surgeon. It opens up the small model, finds the numbers behind the behavior, and changes only those.</p>
+<p class="sub">In both cases, a large AI improves a small one. In <strong>distillation</strong>, the large AI is the teacher. It writes thousands of examples, and the small AI trains on them. It's a type of training (fine-tuning). With <strong>programming in the weights</strong>, the large AI is the surgeon. It opens up the small model, finds the numbers behind the behavior, and changes only those.</p>
 <div class="tabela-wrap">
 <p class="arraste">Swipe sideways if the table doesn't fit on your screen.</p>
 <table class="tabela t-ab">
@@ -412,11 +412,11 @@
 <tr><th>Does the small AI train?</th><td>No.</td><td>Yes, on examples from the large AI.</td></tr>
 <tr><th>What changes</th><td>A specific habit or skill.</td><td>Style and knowledge across a whole subject.</td></tr>
 <tr><th>Example</th><td>Remove “Certainly!” or teach it to tell whether a count is odd or even.</td><td>Teach customer service with thousands of conversations.</td></tr>
-<tr><th>When to use it</th><td>The model already works for you, but it has a specific flaw you can pinpoint.</td><td>The model needs more knowledge or practice in a subject.</td></tr>
+<tr><th>When to use it</th><td>The model is open and already works for you, but it has a specific flaw you can pinpoint.</td><td>The model needs more knowledge or practice in a subject.</td></tr>
 </tbody>
 </table>
 </div>
-<p class="analogia"><b>The small AI doesn't gain any knowledge.</b> In Mark Kashef's experiment, its knowledge score stayed at 36 out of 40 in round 2. In our Portuguese test, the score fell from 25 out of 30 to 21 and 23 out of 30. So test what the model knows before and after each edit.</p>
+<p class="analogia"><b>The small AI doesn't gain any knowledge.</b> In Mark Kashef's experiment, its knowledge score stayed at 36 out of 40 in round 2 and rose by up to 4 points in round 1, a difference that could be chance. In our Portuguese test, the score fell from 25 out of 30 to 21 and 23 out of 30. So test what the model knows before and after each edit.</p>
 </div></div></section>
 
 <section id="quem"><div class="wrap">
