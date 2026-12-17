@@ -335,7 +335,7 @@
     <span class="sep" aria-hidden="true">-</span>
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
-  <nav class="menu" aria-label="Sections"><a href="#jeitos">2 rounds</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
+  <nav class="menu" aria-label="Sections"><a href="#destilacao">The difference</a><a href="#jeitos">2 rounds</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
   <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
 </div></div>
 
@@ -345,7 +345,7 @@
 <span class="marcao"><span class="nm">Programming in the weights</span> <span class="esp">Mark Kashef’s experiment, explained</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">An AI opened another AI.</span> <span class="l">It changed just 0.01%.</span> <span class="l"><em>Try it on your PC.</em></span></span>
 </h1>
-<p class="lead">You rewrite the prompt every time to get the AI to stop saying “Certainly!” and using bold text. In December 2026, Mark Kashef had three AIs open up an open model and change the numbers inside it directly, without training it. All three made the model sound less like AI. Two taught it to solve a math problem it always got wrong. This kit shows you how it worked and lets you try it yourself.</p>
+<p class="lead">You keep rewriting the prompt to get the AI to stop saying “Certainly!” and using bold text. What if you could fix that inside the model? This project shows how a large AI can adjust a small, open AI model by editing its numbers directly, without training. In December 2026, Mark Kashef tried this with three AI models. The kit lets you see how it works on your own computer.</p>
 </div>
 <figure class="f2"><img alt="Programming in the Weights banner showing a robotic hand turning one yellow knob on a panel with thousands of knobs" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
 <div class="h-bot">
@@ -367,6 +367,8 @@
 
 
 <section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">The goal</p>
+<p class="analogia" id="proposito" style="margin-top:0;margin-bottom:40px"><b>What this project does:</b> It shows how a large AI can open up a small AI model and fix one specific behavior, like a surgeon. <b>What it doesn't do:</b> Transfer knowledge from the large AI to the small one. That's called distillation, and <a href="#destilacao">you can see the difference just below</a>.</p>
 <p class="kicker">In one sentence</p>
 <p class="frase"><strong>You'll learn how one AI reprograms another by changing just a few numbers without training, and you'll test the idea on your computer.</strong> This free kit includes four things:</p>
 <ul class="tres-j">
@@ -395,6 +397,26 @@
 </table>
 </div>
 <p class="analogia"><b>To get a sense of the scale:</b> If you turned one knob every second without a break, it would take 54.5 years to get through the entire model (1.72 billion weights). Astra's change in round 1 (236,210 weights) would take 2.7 days. Fable's change (26,590 weights) would take 7.4 hours.</p>
+</div></div></section>
+
+<section id="destilacao"><div class="wrap"><div class="col">
+<p class="kicker">Two different approaches</p>
+<h2>Programming in the weights isn't distillation</h2>
+<p class="sub">In both cases, a large AI improves a small one. In <strong>distillation</strong>, the large AI is the teacher. It writes thousands of examples, and the small AI trains on them. With <strong>programming in the weights</strong>, the large AI is the surgeon. It opens up the small model, finds the numbers behind the behavior, and changes only those.</p>
+<div class="tabela-wrap">
+<p class="arraste">Swipe sideways if the table doesn't fit on your screen.</p>
+<table class="tabela t-ab">
+<thead><tr><th></th><th>Programming in the weights (this project)</th><th>Distillation</th></tr></thead>
+<tbody>
+<tr><th>What the large AI does</th><td>Edits the numbers inside the small AI model.</td><td>Writes sample questions and answers.</td></tr>
+<tr><th>Does the small AI train?</th><td>No.</td><td>Yes, on examples from the large AI.</td></tr>
+<tr><th>What changes</th><td>A specific habit or skill.</td><td>Style and knowledge across a whole subject.</td></tr>
+<tr><th>Example</th><td>Remove “Certainly!” or teach it to tell whether a count is odd or even.</td><td>Teach customer service with thousands of conversations.</td></tr>
+<tr><th>When to use it</th><td>The model already works for you, but it has a specific flaw you can pinpoint.</td><td>The model needs more knowledge or practice in a subject.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="analogia"><b>The small AI doesn't gain any knowledge.</b> In Mark Kashef's experiment, its knowledge score stayed at 36 out of 40 in round 2. In our Portuguese test, the score fell from 25 out of 30 to 21 and 23 out of 30. So test what the model knows before and after each edit.</p>
 </div></div></section>
 
 <section id="quem"><div class="wrap">

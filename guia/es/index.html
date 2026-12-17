@@ -335,7 +335,7 @@
     <span class="sep" aria-hidden="true">-</span>
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
-  <nav class="menu" aria-label="Secciones"><a href="#jeitos">2 rondas</a><a href="#importantes">Cuestiones</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <nav class="menu" aria-label="Secciones"><a href="#destilacao">Diferencia</a><a href="#jeitos">2 rondas</a><a href="#importantes">Cuestiones</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
   <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
 </div></div>
 
@@ -345,7 +345,7 @@
 <span class="marcao"><span class="nm">Programar en los pesos</span> <span class="esp">Así fue el experimento de Mark Kashef</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">Una IA abrió otra IA.</span> <span class="l">Editó 0,01% de los pesos.</span> <span class="l"><em>Pruébalo en tu PC.</em></span></span>
 </h1>
-<p class="lead">Reescribes la instrucción cada vez para que la IA deje de responder con "¡Por supuesto!" y de usar negritas. En diciembre de 2026, Mark Kashef les pidió a tres IA que abrieran un modelo abierto y cambiaran directamente los números de su interior, sin entrenarlo. Las tres lograron que dejara de sonar como una IA. Dos le enseñaron a resolver una cuenta que siempre hacía mal. Este kit te muestra cómo lo hicieron y te deja probarlo.</p>
+<p class="lead">Reescribes el prompt cada vez para que la IA deje de responder con «¡Por supuesto!» y de usar negritas. ¿Y si pudieras corregir eso dentro del modelo? Este proyecto muestra cómo una IA grande ajusta una IA pequeña y abierta. Cambia directamente sus números, sin entrenarla. En diciembre de 2026, Mark Kashef hizo esta prueba con tres IA. El kit te permite ver cómo funciona en tu computadora.</p>
 </div>
 <figure class="f2"><img alt="Banner de Programar en los pesos: una mano robótica gira un solo botón amarillo en un panel con miles de botones" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
 <div class="h-bot">
@@ -367,6 +367,8 @@
 
 
 <section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">El propósito</p>
+<p class="analogia" id="proposito" style="margin-top:0;margin-bottom:40px"><b>Qué es este proyecto:</b> mostrar que una IA grande puede abrir una IA pequeña y corregir un comportamiento específico, como lo haría un cirujano. <b>Qué no es:</b> transferir el conocimiento de la IA grande a la pequeña. Eso se llama destilación. <a href="#destilacao">Mira la diferencia más abajo</a>.</p>
 <p class="kicker">En una frase</p>
 <p class="frase"><strong>Vas a entender cómo una IA reprograma a otra cambiando unos pocos números, sin entrenamiento, y podrás probar la idea en tu computadora.</strong> Este kit gratuito incluye cuatro cosas:</p>
 <ul class="tres-j">
@@ -395,6 +397,26 @@
 </table>
 </div>
 <p class="analogia"><b>Para hacerte una idea del tamaño:</b> si giraras una perilla por segundo sin parar, tardarías 54,5 años en recorrer el modelo entero (1,72 mil millones de pesos). El cambio que hizo Astra en la ronda 1 (236.210 pesos) te llevaría 2,7 días. El de Fable (26.590 pesos), 7,4 horas.</p>
+</div></div></section>
+
+<section id="destilacao"><div class="wrap"><div class="col">
+<p class="kicker">Dos métodos distintos</p>
+<h2>Programar en los pesos no es destilación</h2>
+<p class="sub">En ambos casos, una IA grande mejora una pequeña. En la <strong>destilación</strong>, la IA grande actúa como maestra. Escribe miles de ejemplos, y la pequeña se entrena con ellos. Al <strong>programar en los pesos</strong>, la IA grande actúa como cirujana. Abre la pequeña, encuentra los números que causan ese comportamiento y cambia solo esos.</p>
+<div class="tabela-wrap">
+<p class="arraste">Desliza la tabla hacia un lado si no cabe en la pantalla.</p>
+<table class="tabela t-ab">
+<thead><tr><th></th><th>Programar en los pesos (este proyecto)</th><th>Destilación</th></tr></thead>
+<tbody>
+<tr><th>Qué hace la IA grande</th><td>Edita los números internos de la IA pequeña.</td><td>Escribe preguntas y respuestas de ejemplo.</td></tr>
+<tr><th>¿Se entrena la IA pequeña?</th><td>No.</td><td>Sí, con los ejemplos de la IA grande.</td></tr>
+<tr><th>Qué cambia</th><td>Un hábito o una habilidad específica.</td><td>El estilo y el conocimiento sobre todo un tema.</td></tr>
+<tr><th>Ejemplo</th><td>Quitar el «¡Por supuesto!» o enseñarle a decir si una cantidad es par o impar.</td><td>Enseñar a atender a clientes con miles de conversaciones.</td></tr>
+<tr><th>Cuándo elegirlo</th><td>El modelo ya te sirve, pero tiene un defecto que puedes localizar.</td><td>Falta contenido o práctica sobre un tema.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="analogia"><b>La IA pequeña no adquiere más conocimientos.</b> En la segunda ronda del experimento de Mark Kashef, mantuvo el mismo resultado, con 36 aciertos de 40. En nuestra prueba en portugués, el resultado bajó de 25 a 21 y 23 aciertos sobre 30 preguntas. Por eso, mide el conocimiento antes y después de cada edición.</p>
 </div></div></section>
 
 <section id="quem"><div class="wrap">

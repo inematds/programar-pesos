@@ -8,6 +8,8 @@
 
 Un kit gratuito para entender y probar la programación en el espacio de pesos (*weight-space programming*). Una IA abre un modelo abierto y cambia unos pocos números en su interior para modificar un comportamiento sin entrenarlo. Está pensado para quienes usan IA y quieren ver qué ocurre por dentro, para quienes enseñan IA y para quienes ejecutan modelos abiertos. Incluye dos ejemplos de juguete que se ejecutan en menos de un segundo, una herramienta para medir cuánto parece escrito por IA un texto en portugués o inglés, las reglas para organizar una competición justa entre IAs y el resumen del experimento de Mark Kashef (dic/2026), en el que tres IAs editaron Qwen3-1.7B. Solo requiere Python y numpy.
 
+**Qué no es:** destilación. Aquí la IA grande edita los números que causan un comportamiento específico, sin transferirle contenido a la IA pequeña ni entrenarla.
+
 ## 📖 Guía de uso
 
 Guía completa (página de presentación y explicación) **https://inematds.github.io/programar-pesos/guia/es/**

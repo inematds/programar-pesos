@@ -12,6 +12,8 @@ inside, people who teach AI, and people who run open models. It includes two toy
 for scoring how AI-written text sounds in Portuguese and English, rules for a fair competition between AIs, and a summary
 of Mark Kashef’s experiment (Dec/2026), in which three AIs edited Qwen3-1.7B. All you need is Python and numpy.
 
+**What it isn't:** distillation. The large AI doesn't pass on knowledge or train the small AI. It edits the numbers behind a specific behavior.
+
 ## 📖 User guide
 
 Read the full guide (landing page and explanation) at **https://inematds.github.io/programar-pesos/guia/en/**.

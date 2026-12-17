@@ -12,6 +12,8 @@ o que acontece lá dentro, para quem ensina IA e para quem roda modelos abertos.
 menos de um segundo, uma régua de "cara de IA" em português e inglês, as regras de uma arena justa entre IAs e o resumo do
 experimento de Mark Kashef (dez/2026), em que três IAs editaram o Qwen3-1.7B. Precisa só de Python e numpy.
 
+**O que não é:** destilação. Aqui a IA grande não passa conteúdo para a pequena nem a treina; ela edita os números que causam um comportamento específico.
+
 ## 📖 Guia de uso
 
 Guia completo (landing + explicação): **https://inematds.github.io/programar-pesos/guia/**

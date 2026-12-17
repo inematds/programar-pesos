@@ -335,7 +335,7 @@
     <span class="sep" aria-hidden="true">-</span>
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
-  <nav class="menu" aria-label="Seções"><a href="#jeitos">2 rodadas</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
+  <nav class="menu" aria-label="Seções"><a href="#destilacao">Diferença</a><a href="#jeitos">2 rodadas</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
   <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
 </div></div>
 
@@ -345,7 +345,7 @@
 <span class="marcao"><span class="nm">Programar nos pesos</span> <span class="esp">O experimento de Mark Kashef, explicado</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">Uma IA abriu outra IA.</span> <span class="l">Mudou 0,01% dos pesos.</span> <span class="l"><em>Você testa no seu PC.</em></span></span>
 </h1>
-<p class="lead">Você reescreve o prompt toda vez para a IA parar de responder com "Certamente!" e negrito. Em dezembro de 2026, Mark Kashef pôs três IAs para abrir um modelo aberto e mexer direto nos números de dentro, sem treino: as três tiraram a "cara de IA"; duas ensinaram uma conta que o modelo errava sempre. Este kit mostra como e deixa você testar.</p>
+<p class="lead">Você reescreve o prompt toda vez para a IA parar de responder com "Certamente!" e negrito. E se desse para corrigir isso dentro do modelo? Este projeto mostra como uma IA grande ajusta uma IA pequena e aberta mexendo direto nos números dela, sem treino. Em dezembro de 2026, Mark Kashef fez esse teste com três IAs. O kit deixa você ver a lógica no seu computador.</p>
 </div>
 <figure class="f2"><img alt="Banner Programar nos pesos: uma mão robótica gira um único botão amarelo num painel com milhares de botões" height="788" src="assets/banner.jpg" width="1400"/></figure>
 <div class="h-bot">
@@ -368,6 +368,8 @@
 
 
 <section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">O propósito</p>
+<p class="analogia" id="proposito" style="margin-top:0;margin-bottom:40px"><b>O que este projeto é:</b> mostrar que uma IA grande consegue abrir uma IA pequena e corrigir um comportamento específico, como um cirurgião. <b>O que ele não é:</b> passar o conhecimento da grande para a pequena. Isso tem outro nome, destilação, e <a href="#destilacao">a diferença está logo abaixo</a>.</p>
 <p class="kicker">Em uma frase</p>
 <p class="frase"><strong>Você vai entender como uma IA reprograma outra mexendo em poucos números, sem treino, e testar a ideia no seu computador.</strong> Este kit gratuito traz quatro coisas:</p>
 <ul class="tres-j">
@@ -396,6 +398,26 @@
 </table>
 </div>
 <p class="analogia"><b>Para ter noção do tamanho:</b> se você girasse um botão por segundo, sem parar, levaria 54,5 anos para passar pelo modelo inteiro (1,72 bilhão de pesos). A mudança que o Astra fez na rodada 1 (236.210 pesos) levaria 2,7 dias. A do Fable (26.590 pesos), 7,4 horas.</p>
+</div></div></section>
+
+<section id="destilacao"><div class="wrap"><div class="col">
+<p class="kicker">Não confunda</p>
+<h2>Programar nos pesos não é destilação</h2>
+<p class="sub">Nos dois casos, uma IA grande melhora uma pequena. Na <strong>destilação</strong>, a grande é professora: escreve milhares de exemplos, e a pequena treina com eles. Ao <strong>programar nos pesos</strong>, a grande é cirurgiã: abre a pequena, acha os números que causam o comportamento e muda só esses.</p>
+<div class="tabela-wrap">
+<p class="arraste">Arraste a tabela para o lado, se ela não couber na tela.</p>
+<table class="tabela t-ab">
+<thead><tr><th></th><th>Programar nos pesos (este projeto)</th><th>Destilação</th></tr></thead>
+<tbody>
+<tr><th>O que a IA grande faz</th><td>Edita os números de dentro da IA pequena.</td><td>Escreve perguntas e respostas de exemplo.</td></tr>
+<tr><th>A IA pequena treina?</th><td>Não.</td><td>Sim, com os exemplos da grande.</td></tr>
+<tr><th>O que muda</th><td>Um hábito ou uma habilidade específica.</td><td>Estilo e conhecimento num assunto inteiro.</td></tr>
+<tr><th>Exemplo</th><td>Tirar o "Certamente!" ou ensinar par ou ímpar.</td><td>Ensinar atendimento com milhares de conversas.</td></tr>
+<tr><th>Escolha quando</th><td>O modelo já serve, mas tem um defeito que dá para localizar.</td><td>Falta conteúdo ou prática num assunto.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="analogia"><b>A IA pequena não fica mais sabida.</b> No experimento de Mark Kashef, o conhecimento dela ficou igual na rodada 2: 36 acertos em 40. No nosso teste em português, caiu: de 25 para 21 e 23 acertos em 30 perguntas. Por isso, meça o conhecimento antes e depois de cada edição.</p>
 </div></div></section>
 
 <section id="quem"><div class="wrap">
