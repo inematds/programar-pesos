@@ -18,6 +18,8 @@ of Mark Kashef’s experiment (Dec/2026), in which three AIs edited Qwen3-1.7B. 
 
 Read the full guide (landing page and explanation) at **https://inematds.github.io/programar-pesos/guia/en/**.
 
+🎬 Short: [One AI opened up another AI’s weights and taught it a new arithmetic task without training (46 s, in Portuguese)](https://www.youtube.com/watch?v=Ebo0hitJPtk)
+
 To get started without reading code, paste this into Claude Code or Codex:
 
 ```text

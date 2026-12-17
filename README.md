@@ -18,6 +18,8 @@ experimento de Mark Kashef (dez/2026), em que três IAs editaram o Qwen3-1.7B. P
 
 Guia completo (landing + explicação): **https://inematds.github.io/programar-pesos/guia/**
 
+🎬 Short: [Uma IA abriu os pesos de outra e ensinou uma conta nova sem treino (46 s)](https://www.youtube.com/watch?v=Ebo0hitJPtk)
+
 Para começar sem ler código, cole isto no Claude Code ou no Codex:
 
 ```text

@@ -14,6 +14,8 @@ Un kit gratuito para entender y probar la programación en el espacio de pesos (
 
 Guía completa (página de presentación y explicación) **https://inematds.github.io/programar-pesos/guia/es/**
 
+🎬 Short: [Una IA abrió los pesos de otra y le enseñó una nueva operación aritmética sin entrenamiento (46 s, en portugués)](https://www.youtube.com/watch?v=Ebo0hitJPtk)
+
 Para empezar sin leer código, pega esto en Claude Code o Codex:
 
 ```text
